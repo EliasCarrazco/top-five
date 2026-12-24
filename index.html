@@ -782,6 +782,7 @@
     <div class="top-actions">
       <button type="button" class="btn" id="btnNavEditor">Edit Questions</button>
       <button type="button" class="btn" id="btnNavHome">Menu</button>
+      <button type="button" class="btn" id="btnMusic" aria-label="Toggle background music">Music: ON</button>
       <button type="button" class="btn" id="btnMute" aria-label="Toggle sound">Sound: ON</button>
     </div>
   </header>
@@ -960,8 +961,33 @@
 
   // Audio engine: plays original MP3 files when present (web zip), falls back cleanly to Web Audio synth (Canvas preview)
   let muted = false;
+  let musicEnabled = true;
+  let bgMusic = null;
   let audioCtx = null;
   const audioCache = {};
+
+  function startBgMusic() {
+    if (!musicEnabled || muted) return;
+    if (!SOUND_FILES || !SOUND_FILES.welcome) return;
+    if (!bgMusic) {
+      bgMusic = new Audio(SOUND_FILES.welcome);
+      bgMusic.loop = true;
+      bgMusic.volume = 0.35;
+    }
+    const p = bgMusic.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  }
+
+  function stopBgMusic() {
+    if (bgMusic) bgMusic.pause();
+  }
+
+  // Browsers block autoplay before the first click/tap, so kick off music on first interaction
+  function unlockMusicOnce() {
+    if (musicEnabled && !muted) startBgMusic();
+  }
+  document.addEventListener("pointerdown", unlockMusicOnce, { once: true });
+  document.addEventListener("keydown", unlockMusicOnce, { once: true });
 
   function getAudioCtx() {
     if (!audioCtx) {
@@ -1087,7 +1113,7 @@
     scores = [0, 0];
     roundIdx = 0;
     deck = $("chkShuffle").checked ? shuffleArray(allQuestions) : allQuestions.slice();
-    playSfx("welcome");
+    startBgMusic();
     showView("viewGame");
     loadRound();
   }
@@ -1438,10 +1464,20 @@
   $("btnStartGame").addEventListener("click", startNewGame);
   $("btnNavHome").addEventListener("click", () => { playSfx("click"); showView("viewHome"); });
   $("btnNavEditor").addEventListener("click", () => { playSfx("click"); showView("viewEditor"); });
+  $("btnMusic").addEventListener("click", () => {
+    musicEnabled = !musicEnabled;
+    $("btnMusic").textContent = musicEnabled ? "Music: ON" : "Music: OFF";
+    if (musicEnabled && !muted) startBgMusic();
+    else stopBgMusic();
+  });
   $("btnMute").addEventListener("click", () => {
     muted = !muted;
     $("btnMute").textContent = muted ? "Sound: OFF" : "Sound: ON";
-    if (!muted) playSfx("click");
+    if (muted) stopBgMusic();
+    else {
+      playSfx("click");
+      if (musicEnabled) startBgMusic();
+    }
   });
 
   $("boxTeam1").addEventListener("click", () => {
@@ -1518,6 +1554,7 @@
 
   // Initial load
   updateHomeCount();
+  startBgMusic();
 })();
 </script>
 </body>
