@@ -1,0 +1,998 @@
+[
+    {
+        "text": "Villains of the old testament",
+        "answers": [
+            {
+                "text": "Pharaoh",
+                "points": 5
+            },
+            {
+                "text": "Jezebel",
+                "points": 4
+            },
+            {
+                "text": "Haman",
+                "points": 3
+            },
+            {
+                "text": "Cain",
+                "points": 2
+            },
+            {
+                "text": "Goliath",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "New testament villains",
+        "answers": [
+            {
+                "text": "Judas Iscariot",
+                "points": 5
+            },
+            {
+                "text": "Pontius Pilate",
+                "points": 4
+            },
+            {
+                "text": "Herod the Great",
+                "points": 3
+            },
+            {
+                "text": "Herod Antipas (Herodias/Salome)",
+                "points": 2
+            },
+            {
+                "text": "The Pharisees and Sadducees",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Women of the new testament",
+        "answers": [
+            {
+                "text": "Mary (Mother of Jesus)",
+                "points": 5
+            },
+            {
+                "text": "Mary Magdalene",
+                "points": 4
+            },
+            {
+                "text": "Martha",
+                "points": 3
+            },
+            {
+                "text": "Mary (Martha's sister)",
+                "points": 2
+            },
+            {
+                "text": "Elizabeth",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Women of the old testament",
+        "answers": [
+            {
+                "text": "Eve",
+                "points": 5
+            },
+            {
+                "text": "Sarah",
+                "points": 4
+            },
+            {
+                "text": "Esther",
+                "points": 3
+            },
+            {
+                "text": "Ruth",
+                "points": 2
+            },
+            {
+                "text": "Rebekah",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Bible verses",
+        "answers": [
+            {
+                "text": "John 3:16",
+                "points": 5
+            },
+            {
+                "text": "Jeremiah 29:11",
+                "points": 4
+            },
+            {
+                "text": "Philippians 4:13",
+                "points": 3
+            },
+            {
+                "text": "Romans 8:28",
+                "points": 2
+            },
+            {
+                "text": "Psalm 23",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "New testament book",
+        "answers": [
+            {
+                "text": "John",
+                "points": 5
+            },
+            {
+                "text": "Romans",
+                "points": 4
+            },
+            {
+                "text": "Matthew",
+                "points": 3
+            },
+            {
+                "text": "Acts",
+                "points": 2
+            },
+            {
+                "text": "Revelation",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Old testament book",
+        "answers": [
+            {
+                "text": "Psalms",
+                "points": 5
+            },
+            {
+                "text": "Genesis",
+                "points": 4
+            },
+            {
+                "text": "Proverbs",
+                "points": 3
+            },
+            {
+                "text": "Isaiah",
+                "points": 2
+            },
+            {
+                "text": "Exodus",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Patriachs: Old Testament",
+        "answers": [
+            {
+                "text": "Abraham",
+                "points": 5
+            },
+            {
+                "text": "Jacob",
+                "points": 4
+            },
+            {
+                "text": "Joseph",
+                "points": 3
+            },
+            {
+                "text": "Isaac",
+                "points": 2
+            },
+            {
+                "text": "Noah",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Miracles of Jesus",
+        "answers": [
+            {
+                "text": "Feeding of the 5,000",
+                "points": 5
+            },
+            {
+                "text": "Walking on Water",
+                "points": 4
+            },
+            {
+                "text": "Raising of Lazarus",
+                "points": 3
+            },
+            {
+                "text": "Turning Water into Wine",
+                "points": 2
+            },
+            {
+                "text": "Calming the Storm",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Sons of Jacob",
+        "answers": [
+            {
+                "text": "Joseph",
+                "points": 5
+            },
+            {
+                "text": "Judah",
+                "points": 4
+            },
+            {
+                "text": "Benjamin",
+                "points": 3
+            },
+            {
+                "text": "Reuben",
+                "points": 2
+            },
+            {
+                "text": "Levi",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Disciples of Jesus",
+        "answers": [
+            {
+                "text": "Simon Peter",
+                "points": 5
+            },
+            {
+                "text": "John",
+                "points": 4
+            },
+            {
+                "text": "James",
+                "points": 3
+            },
+            {
+                "text": "Andrew",
+                "points": 2
+            },
+            {
+                "text": "Matthew",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Church activities",
+        "answers": [
+            {
+                "text": "Worship Services",
+                "points": 5
+            },
+            {
+                "text": "Bible Studies, Small Groups",
+                "points": 4
+            },
+            {
+                "text": "Community Outreach",
+                "points": 3
+            },
+            {
+                "text": "Fellowship and Social Events",
+                "points": 2
+            },
+            {
+                "text": "Children's and Youth Programs",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Hebrew king",
+        "answers": [
+            {
+                "text": "David",
+                "points": 5
+            },
+            {
+                "text": "Solomon",
+                "points": 4
+            },
+            {
+                "text": "Saul",
+                "points": 3
+            },
+            {
+                "text": "Hezekiah",
+                "points": 2
+            },
+            {
+                "text": "Josiah",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Old testament prophet",
+        "answers": [
+            {
+                "text": "Moses",
+                "points": 5
+            },
+            {
+                "text": "Elijah",
+                "points": 4
+            },
+            {
+                "text": "Isaiah",
+                "points": 3
+            },
+            {
+                "text": "Jeremiah",
+                "points": 2
+            },
+            {
+                "text": "Daniel",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Story from Genesis",
+        "answers": [
+            {
+                "text": "Creation",
+                "points": 5
+            },
+            {
+                "text": "Adam and Eve / The Fall",
+                "points": 4
+            },
+            {
+                "text": "Noah's Ark and The Flood",
+                "points": 3
+            },
+            {
+                "text": "Joseph and His Brothers",
+                "points": 2
+            },
+            {
+                "text": "Abraham and Isaac",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Events in the life of Moses",
+        "answers": [
+            {
+                "text": "The Exodus, Parting the Red Sea",
+                "points": 5
+            },
+            {
+                "text": "Ten Commandments at Mount Sinai",
+                "points": 4
+            },
+            {
+                "text": "The Burning Bush",
+                "points": 3
+            },
+            {
+                "text": "The Ten Plagues of Egypt",
+                "points": 2
+            },
+            {
+                "text": "Moses\u2019 Death on Mount Nebo",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Story from Daniel",
+        "answers": [
+            {
+                "text": "Daniel in the Lions\u2019 Den",
+                "points": 5
+            },
+            {
+                "text": "The Fiery Furnace",
+                "points": 4
+            },
+            {
+                "text": "Writing on the Wall",
+                "points": 3
+            },
+            {
+                "text": "King's Dream of the Statue",
+                "points": 2
+            },
+            {
+                "text": "Refusing the King's Food",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "The Gospels",
+        "answers": [
+            {
+                "text": "John",
+                "points": 5
+            },
+            {
+                "text": "Matthew",
+                "points": 4
+            },
+            {
+                "text": "Luke",
+                "points": 3
+            },
+            {
+                "text": "Mark",
+                "points": 2
+            }
+        ]
+    },
+    {
+        "text": "Things people do at church",
+        "answers": [
+            {
+                "text": "Pray",
+                "points": 5
+            },
+            {
+                "text": "Read the Bible",
+                "points": 4
+            },
+            {
+                "text": "Sing",
+                "points": 3
+            },
+            {
+                "text": "Communion",
+                "points": 2
+            },
+            {
+                "text": "Fellowshipping",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Characteristics of a good Christian",
+        "answers": [
+            {
+                "text": "Love",
+                "points": 5
+            },
+            {
+                "text": "Faith",
+                "points": 4
+            },
+            {
+                "text": "Humility",
+                "points": 3
+            },
+            {
+                "text": "Patience",
+                "points": 2
+            },
+            {
+                "text": "Obedience to God",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Things to grow faith outside of church",
+        "answers": [
+            {
+                "text": "Personal Prayer",
+                "points": 5
+            },
+            {
+                "text": "Studying the Bible",
+                "points": 4
+            },
+            {
+                "text": "Small Groups",
+                "points": 3
+            },
+            {
+                "text": "Serving Others",
+                "points": 2
+            },
+            {
+                "text": "Personal Worship",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Christian holidays and observances",
+        "answers": [
+            {
+                "text": "Easter",
+                "points": 5
+            },
+            {
+                "text": "Christmas",
+                "points": 4
+            },
+            {
+                "text": "Good Friday",
+                "points": 3
+            },
+            {
+                "text": "Pentecost",
+                "points": 2
+            },
+            {
+                "text": "Lent / Ash Wednesday",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Christian music groups",
+        "answers": [
+            {
+                "text": "Elevation Worship",
+                "points": 5
+            },
+            {
+                "text": "Hillsong Worship",
+                "points": 4
+            },
+            {
+                "text": "Bethel Music",
+                "points": 3
+            },
+            {
+                "text": "Maverick City Music",
+                "points": 2
+            },
+            {
+                "text": "Casting Crowns",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Christian Singers",
+        "answers": [
+            {
+                "text": "Lauren Daigle",
+                "points": 5
+            },
+            {
+                "text": "Carrie Underwood",
+                "points": 4
+            },
+            {
+                "text": "Kari Jobe",
+                "points": 3
+            },
+            {
+                "text": "Chris Tomlin",
+                "points": 2
+            },
+            {
+                "text": "Tauren Wells",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Adventist Evangelist Preachers",
+        "answers": [
+            {
+                "text": "Doug Batchelor",
+                "points": 5
+            },
+            {
+                "text": "Mark Finley",
+                "points": 4
+            },
+            {
+                "text": "Dwight Nelson",
+                "points": 3
+            },
+            {
+                "text": "Carlton Byrd",
+                "points": 2
+            },
+            {
+                "text": "David Asscherick",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Ellen G. White books",
+        "answers": [
+            {
+                "text": "Steps to Christ",
+                "points": 5
+            },
+            {
+                "text": "The Desire of Ages",
+                "points": 4
+            },
+            {
+                "text": "The Great Controversy",
+                "points": 3
+            },
+            {
+                "text": "The Ministry of Healing",
+                "points": 2
+            },
+            {
+                "text": "Patriarchs and Prophets",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Adventist teachings",
+        "answers": [
+            {
+                "text": "Seventh-day Sabbath",
+                "points": 5
+            },
+            {
+                "text": "Second Coming of Jesus",
+                "points": 4
+            },
+            {
+                "text": "State of the Dead",
+                "points": 3
+            },
+            {
+                "text": "Investigative Judgment-Heavenly Sanctuary",
+                "points": 2
+            },
+            {
+                "text": "Gift of Prophecy",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Numbers mentioned in the Bible",
+        "answers": [
+            {
+                "text": "7",
+                "points": 5
+            },
+            {
+                "text": "40",
+                "points": 4
+            },
+            {
+                "text": "12",
+                "points": 3
+            },
+            {
+                "text": "3",
+                "points": 2
+            },
+            {
+                "text": "1",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Animals in the Bible",
+        "answers": [
+            {
+                "text": "Sheep - Lamb",
+                "points": 5
+            },
+            {
+                "text": "Goat",
+                "points": 4
+            },
+            {
+                "text": "Lion",
+                "points": 3
+            },
+            {
+                "text": "Dove",
+                "points": 2
+            },
+            {
+                "text": "Donkey",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Food in the Bible",
+        "answers": [
+            {
+                "text": "Bread",
+                "points": 5
+            },
+            {
+                "text": "Fish",
+                "points": 4
+            },
+            {
+                "text": "Grape - wine",
+                "points": 3
+            },
+            {
+                "text": "Figs",
+                "points": 2
+            },
+            {
+                "text": "Honey",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Bible cities, locations",
+        "answers": [
+            {
+                "text": "Jerusalem",
+                "points": 5
+            },
+            {
+                "text": "Bethlehem",
+                "points": 4
+            },
+            {
+                "text": "Nazareth",
+                "points": 3
+            },
+            {
+                "text": "Babylon",
+                "points": 2
+            },
+            {
+                "text": "Mount Sinai",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Colors in the Bible",
+        "answers": [
+            {
+                "text": "Red",
+                "points": 5
+            },
+            {
+                "text": "White",
+                "points": 4
+            },
+            {
+                "text": "Purple",
+                "points": 3
+            },
+            {
+                "text": "Blue",
+                "points": 2
+            },
+            {
+                "text": "Gold",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Psalm",
+        "answers": [
+            {
+                "text": "23",
+                "points": 5
+            },
+            {
+                "text": "91",
+                "points": 4
+            },
+            {
+                "text": "51",
+                "points": 3
+            },
+            {
+                "text": "139",
+                "points": 2
+            },
+            {
+                "text": "27",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Jesus' \"I AM\" sayings",
+        "answers": [
+            {
+                "text": "Bread of life",
+                "points": 5
+            },
+            {
+                "text": "Light of the world",
+                "points": 4
+            },
+            {
+                "text": "Good shepherd",
+                "points": 3
+            },
+            {
+                "text": "Way, truth and life",
+                "points": 2
+            },
+            {
+                "text": "Resurrection and the life",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Reasons one is Late to Church",
+        "answers": [
+            {
+                "text": "Oversleeping",
+                "points": 5
+            },
+            {
+                "text": "Difficulty Getting Ready",
+                "points": 4
+            },
+            {
+                "text": "Forgetting Misjudging Time",
+                "points": 3
+            },
+            {
+                "text": "Unexpected Disruptions",
+                "points": 2
+            },
+            {
+                "text": "Traffic, Parking challenges",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Ways to Show Kindness to Strangers",
+        "answers": [
+            {
+                "text": "Hospitality",
+                "points": 5
+            },
+            {
+                "text": "Acts of Service",
+                "points": 4
+            },
+            {
+                "text": "Giving Generously",
+                "points": 3
+            },
+            {
+                "text": "Encouraging Words",
+                "points": 2
+            },
+            {
+                "text": "Forgiveness and Compassion",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Christian Symbols",
+        "answers": [
+            {
+                "text": "Cross",
+                "points": 5
+            },
+            {
+                "text": "Fish",
+                "points": 4
+            },
+            {
+                "text": "Dove",
+                "points": 3
+            },
+            {
+                "text": "Alpha Omega",
+                "points": 2
+            },
+            {
+                "text": "Lamb",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "New Testament occasions involving eating",
+        "answers": [
+            {
+                "text": "The Last Supper",
+                "points": 5
+            },
+            {
+                "text": "Feeding of the Five Thousand",
+                "points": 4
+            },
+            {
+                "text": "Meal at Emmaus",
+                "points": 3
+            },
+            {
+                "text": "Post-Resurrection Meal with Disciples",
+                "points": 2
+            },
+            {
+                "text": "Jesus Eats with Tax Collectors",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Old Testament occasions involving eating",
+        "answers": [
+            {
+                "text": "The Passover Meal",
+                "points": 5
+            },
+            {
+                "text": "Jacob and Esau",
+                "points": 4
+            },
+            {
+                "text": "Manna and Quail",
+                "points": 3
+            },
+            {
+                "text": "Abraham and the Three Visitors",
+                "points": 2
+            },
+            {
+                "text": "Joseph\u2019s eats with His Brothers",
+                "points": 1
+            }
+        ]
+    },
+    {
+        "text": "Profession mentioned in the Bible",
+        "answers": [
+            {
+                "text": "Shepherd",
+                "points": 5
+            },
+            {
+                "text": "Fisherman",
+                "points": 4
+            },
+            {
+                "text": "Carpenter",
+                "points": 3
+            },
+            {
+                "text": "Tax Collector",
+                "points": 2
+            },
+            {
+                "text": "Scribe/Teacher",
+                "points": 1
+            }
+        ]
+    }
+]

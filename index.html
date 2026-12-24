@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Top Five</title>
+<style>
+  :root {
+    --navy: #050b1f;
+    --panel: rgba(8, 18, 46, 0.88);
+    --panel-strong: rgba(8, 18, 46, 0.96);
+    --gold: #fbbf24;
+    --gold-dark: #d97706;
+    --gold-glow: rgba(251, 191, 36, 0.45);
+    --cyan: #38bdf8;
+    --cyan-glow: rgba(56, 189, 248, 0.4);
+    --red: #ef4444;
+    --green: #22c55e;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background-color: var(--navy);
+  }
+
+  body {
+    background-image:
+      linear-gradient(180deg, rgba(4, 9, 26, 0.58) 0%, rgba(4, 9, 26, 0.72) 55%, rgba(4, 9, 26, 0.90) 100%),
+      url("images/stage-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Lock desktop game screen to exact viewport so nothing scrolls */
+  @media (min-width: 641px) {
+    body.in-game {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+    body.in-game main {
+      height: calc(100dvh - 48px);
+      overflow: hidden;
+      padding: 0.5rem 1rem 0.6rem;
+      justify-content: stretch;
+    }
+    body.in-game #viewGame {
+      height: 100%;
+      min-height: 0;
+    }
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 1.1rem;
+    background: rgba(3, 8, 22, 0.72);
+    border-bottom: 1px solid rgba(251, 191, 36, 0.22);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand {
+    font-weight: 900;
+    font-size: 1.25rem;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-shadow: 0 0 14px var(--gold-glow);
+    white-space: nowrap;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 28, 66, 0.85);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(251, 191, 36, 0.55); background: rgba(22, 42, 95, 0.95); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+    color: #111827;
+    border: none;
+    box-shadow: 0 4px 18px rgba(245, 158, 11, 0.45);
+  }
+  .btn-gold:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fef08a 0%, #fbbf24 100%);
+    box-shadow: 0 6px 24px rgba(251, 191, 36, 0.6);
+  }
+  .btn-cyan {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+  }
+  .btn-green {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    color: #052e16;
+    border: none;
+  }
+  .btn-red {
+    background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+  }
+  .btn-lg {
+    font-size: 1.1rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Main Container */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Title Screen */
+  .title-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.35rem;
+    padding: 1rem 0 2rem;
+  }
+  .game-logo {
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 5.6rem);
+    font-weight: 950;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    background: linear-gradient(180deg, #fef08a 0%, #fbbf24 55%, #d97706 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 26px rgba(251, 191, 36, 0.45));
+    text-transform: uppercase;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    font-weight: 700;
+  }
+  .vs-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 740px;
+    flex-wrap: wrap;
+  }
+  .team-card {
+    flex: 1 1 240px;
+    background: var(--panel);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.22), inset 0 0 18px rgba(56, 189, 248, 0.08);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    text-align: left;
+  }
+  .team-card label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+  }
+  .team-card input {
+    width: 100%;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.65rem;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(4, 10, 28, 0.85);
+    color: #fff;
+    outline: none;
+  }
+  .team-card input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+  }
+  .vs-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: #111827;
+    background: linear-gradient(180deg, #fde047, #f59e0b);
+    box-shadow: 0 0 20px var(--gold-glow);
+    flex-shrink: 0;
+  }
+  .options-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.9rem;
+    padding: 0.65rem 1rem;
+  }
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .toggle-pill input { accent-color: var(--gold); width: 1rem; height: 1rem; cursor: pointer; }
+  .q-count-badge {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+  }
+
+  /* Game Board */
+  .game-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+  .scoreboard-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.65rem;
+    align-items: stretch;
+    flex-shrink: 0;
+  }
+  .score-box {
+    background: var(--panel);
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    border-radius: 0.85rem;
+    padding: 0.38rem 0.85rem;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .score-box.active {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px var(--gold-glow), inset 0 0 16px rgba(251, 191, 36, 0.12);
+    transform: translateY(-1px);
+  }
+  .score-box .team-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .score-box.active .team-label { color: var(--gold); }
+  .score-box .team-score {
+    font-size: clamp(1.5rem, 3.8vh, 2.35rem);
+    font-weight: 900;
+    line-height: 1.04;
+    color: #fff;
+  }
+  .score-box .turn-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    min-height: 0.9em;
+  }
+  .pot-box {
+    background: linear-gradient(180deg, #0b1b44 0%, #050d26 100%);
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
+    border-radius: 0.85rem;
+    padding: 0.35rem 1.15rem;
+    text-align: center;
+    min-width: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pot-label {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .pot-value {
+    font-size: clamp(1.6rem, 4.2vh, 2.55rem);
+    font-weight: 950;
+    line-height: 1.02;
+    color: #fef08a;
+  }
+  .round-meta {
+    font-size: 0.68rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .question-banner {
+    background: var(--panel-strong);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+    border-radius: 0.85rem;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+  .phase-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.16rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.2rem;
+    background: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+  .phase-badge.steal {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.55);
+  }
+  .phase-badge.done {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.5);
+  }
+  .question-text {
+    margin: 0;
+    font-size: clamp(1.08rem, 2.7vh, 1.65rem);
+    font-weight: 900;
+    line-height: 1.18;
+    color: #fff;
+  }
+
+  /* Answer Board (Top 5 Flip Tiles - scales cleanly to fit viewport) */
+  .answers-board {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, minmax(42px, 1fr));
+    gap: 0.4rem;
+    background: rgba(4, 10, 28, 0.76);
+    border: 3px solid var(--gold);
+    border-radius: 1rem;
+    padding: 0.55rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.1);
+    flex: 1;
+    min-height: 0;
+  }
+  .tile {
+    position: relative;
+    height: 100%;
+    min-height: 42px;
+    max-height: 76px;
+    perspective: 900px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    text-align: left;
+    align-self: stretch;
+  }
+  .tile-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .tile.revealed .tile-inner { transform: rotateX(180deg); }
+  .tile-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+  .tile-front {
+    background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+    border: 2px solid #93c5fd;
+    box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.18);
+    justify-content: center;
+  }
+  .tile-front:hover {
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    border-color: var(--gold);
+  }
+  .tile-num-badge {
+    width: clamp(32px, 5vh, 42px);
+    height: clamp(32px, 5vh, 42px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: clamp(1.05rem, 2.6vh, 1.4rem);
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .tile-back {
+    transform: rotateX(180deg);
+    background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+    border: 2px solid #fff;
+    color: #0f172a;
+    gap: 0.75rem;
+  }
+  .tile-answer-text {
+    font-size: clamp(1rem, 2.4vw, 1.35rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tile-pts {
+    min-width: 40px;
+    height: clamp(30px, 4.8vh, 42px);
+    border-radius: 0.55rem;
+    background: #0f172a;
+    color: var(--gold);
+    font-size: 1.4rem;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    padding: 0 0.6rem;
+    flex-shrink: 0;
+  }
+  .tile-back .tile-hint {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  /* Controls Panel */
+  .controls-panel {
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.85rem;
+    padding: 0.45rem 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+  .controls-panel .btn {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.82rem;
+  }
+  .strike-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .strike-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 0.5rem;
+    border: 2px solid rgba(239, 68, 68, 0.4);
+    background: rgba(127, 29, 29, 0.2);
+    color: rgba(248, 113, 113, 0.35);
+    display: grid;
+    place-items: center;
+    font-weight: 950;
+    font-size: 1.15rem;
+    transition: all 0.18s ease;
+  }
+  .strike-dot.on {
+    background: #dc2626;
+    border-color: #fca5a5;
+    color: #fff;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
+  }
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .status-tip {
+    width: 100%;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fde68a;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  /* Big Red X Strike Overlay */
+  .strike-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: rgba(127, 29, 29, 0.28);
+    pointer-events: none;
+    animation: fadeInOut 1.15s ease forwards;
+  }
+  .strike-xs {
+    display: flex;
+    gap: 1.25rem;
+    font-size: clamp(5rem, 18vw, 12rem);
+    font-weight: 950;
+    color: #ef4444;
+    -webkit-text-stroke: 6px #fff;
+    text-shadow: 0 12px 40px rgba(0, 0, 0, 0.75), 0 0 40px rgba(239, 68, 68, 0.9);
+    animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.45); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fadeInOut {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Question Editor */
+  .editor-wrap {
+    background: var(--panel-strong);
+    border: 2px solid rgba(251, 191, 36, 0.45);
+    border-radius: 1.15rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .editor-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .editor-header h2 { margin: 0; color: var(--gold); font-size: 1.5rem; }
+  .search-input {
+    width: 100%;
+    max-width: 340px;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(4, 10, 28, 0.88);
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  .q-list {
+    display: grid;
+    gap: 0.75rem;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+  .q-item {
+    background: rgba(15, 28, 66, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.85rem;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .q-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .q-item-title { font-weight: 800; font-size: 1rem; color: #fff; }
+  .q-item-answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+  .ans-chip {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #fef08a;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.45rem;
+    font-weight: 700;
+  }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(2, 6, 20, 0.78);
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .modal {
+    width: 100%;
+    max-width: 520px;
+    background: #0b1636;
+    border: 2px solid var(--gold);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal h3 { margin: 0; color: var(--gold); font-size: 1.25rem; }
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .field input {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(4, 10, 28, 0.9);
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  .ans-edit-row {
+    display: grid;
+    grid-template-columns: 1fr 78px;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .toast {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: #0f172a;
+    border: 1px solid var(--gold);
+    color: #fef08a;
+    padding: 0.65rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Game Over */
+  .gameover-card {
+    background: var(--panel-strong);
+    border: 3px solid var(--gold);
+    border-radius: 1.35rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto;
+    box-shadow: 0 0 40px var(--gold-glow);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .gameover-card h2 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--gold);
+  }
+  .final-scores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .final-pill {
+    background: rgba(15, 28, 66, 0.9);
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    border-radius: 1rem;
+    padding: 1rem;
+  }
+  .final-pill.winner {
+    border-color: var(--gold);
+    box-shadow: 0 0 22px var(--gold-glow);
+  }
+  .final-pill .name { font-weight: 800; color: var(--cyan); font-size: 0.95rem; text-transform: uppercase; }
+  .final-pill.winner .name { color: var(--gold); }
+  .final-pill .pts { font-size: 2.5rem; font-weight: 950; }
+
+  @media (max-width: 640px) {
+    .scoreboard-row { grid-template-columns: 1fr 1fr; }
+    .pot-box { grid-column: 1 / -1; order: -1; }
+    .tile { height: 60px; }
+    .controls-panel { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TOP FIVE</div>
+    <div class="top-actions">
+      <button type="button" class="btn" id="btnNavEditor">Edit Questions</button>
+      <button type="button" class="btn" id="btnNavHome">Menu</button>
+      <button type="button" class="btn" id="btnMute" aria-label="Toggle sound">Sound: ON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TITLE SCREEN -->
+    <section id="viewHome" class="title-hero">
+      <h1 class="game-logo">Top Five</h1>
+      <p class="subtitle">Choose Teams &amp; Get Ready to Play</p>
+
+      <div class="vs-row">
+        <div class="team-card">
+          <label for="inputTeam1">Team 1</label>
+          <input id="inputTeam1" type="text" maxlength="24" value="Team 1" placeholder="Enter Team 1 name" />
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="team-card">
+          <label for="inputTeam2">Team 2</label>
+          <input id="inputTeam2" type="text" maxlength="24" value="Team 2" placeholder="Enter Team 2 name" />
+        </div>
+      </div>
+
+      <div class="options-bar">
+        <label class="toggle-pill">
+          <input type="checkbox" id="chkShuffle" checked />
+          Shuffle questions
+        </label>
+        <span class="q-count-badge" id="homeQuestionCount">40 questions ready</span>
+      </div>
+
+      <div class="control-group">
+        <button type="button" class="btn btn-gold btn-lg" id="btnStartGame">Start New Game</button>
+      </div>
+    </section>
+
+    <!-- GAME BOARD -->
+    <section id="viewGame" class="game-layout hidden">
+      <div class="scoreboard-row">
+        <div class="score-box" id="boxTeam1" role="button" tabindex="0" title="Click to set active turn">
+          <div class="team-label" id="lblTeam1">Team 1</div>
+          <div class="team-score" id="scoreTeam1">0</div>
+          <div class="turn-tag" id="turnTeam1"></div>
+        </div>
+        <div class="pot-box">
+          <div class="pot-label">Round Pot</div>
+          <div class="pot-value" id="valPot">0</div>
+          <div class="round-meta" id="valRound">Round 1 / 40</div>
+        </div>
+        <div class="score-box" id="boxTeam2" role="button" tabindex="0" title="Click to set active turn">
+          <div class="team-label" id="lblTeam2">Team 2</div>
+          <div class="team-score" id="scoreTeam2">0</div>
+          <div class="turn-tag" id="turnTeam2"></div>
+        </div>
+      </div>
+
+      <div class="question-banner">
+        <div class="phase-badge" id="phaseBadge">Face-Off</div>
+        <h2 class="question-text" id="questionText">Question loads here</h2>
+      </div>
+
+      <div class="answers-board" id="answersBoard"></div>
+
+      <div class="controls-panel">
+        <div class="strike-dots" aria-label="Strikes">
+          <span class="strike-dot" id="dot1">X</span>
+          <span class="strike-dot" id="dot2">X</span>
+          <span class="strike-dot" id="dot3">X</span>
+        </div>
+
+        <div class="control-group" id="actionBar"></div>
+
+        <div class="control-group">
+          <button type="button" class="btn" id="btnRevealAll">Reveal All</button>
+          <button type="button" class="btn btn-cyan" id="btnNextQuestion">Next Question →</button>
+        </div>
+
+        <p class="status-tip" id="statusTip">Click any numbered card to flip it open.</p>
+      </div>
+    </section>
+
+    <!-- QUESTION EDITOR -->
+    <section id="viewEditor" class="editor-wrap hidden">
+      <div class="editor-header">
+        <h2>Question Bank (<span id="editorCount">0</span>)</h2>
+        <div class="control-group">
+          <button type="button" class="btn btn-gold" id="btnAddQuestion">+ Add Question</button>
+          <button type="button" class="btn" id="btnDownloadJson">Download JSON</button>
+          <button type="button" class="btn" id="btnUploadJson">Upload JSON</button>
+          <input type="file" id="fileUploadJson" accept=".json,application/json" class="hidden" />
+          <button type="button" class="btn" id="btnResetDefaults">Reset Defaults</button>
+        </div>
+      </div>
+      <input type="text" id="editorSearch" class="search-input" placeholder="Search questions or answers..." />
+      <div class="q-list" id="editorList"></div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="viewGameOver" class="gameover-card hidden">
+      <h2 id="winnerTitle">Game Over!</h2>
+      <div class="final-scores">
+        <div class="final-pill" id="finalTeam1">
+          <div class="name" id="finalName1">Team 1</div>
+          <div class="pts" id="finalScore1">0</div>
+        </div>
+        <div class="final-pill" id="finalTeam2">
+          <div class="name" id="finalName2">Team 2</div>
+          <div class="pts" id="finalScore2">0</div>
+        </div>
+      </div>
+      <div class="control-group" style="justify-content:center;">
+        <button type="button" class="btn btn-gold btn-lg" id="btnPlayAgain">Play Again</button>
+        <button type="button" class="btn btn-lg" id="btnBackMenu">Main Menu</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Strike Overlay -->
+  <div id="strikeOverlay" class="strike-overlay hidden">
+    <div class="strike-xs" id="strikeXs">X</div>
+  </div>
+
+  <!-- Add / Edit Question Modal -->
+  <div id="qModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Edit Question">
+    <div class="modal">
+      <h3 id="qModalTitle">Add Question</h3>
+      <div class="field">
+        <label for="modalQText">Survey Question</label>
+        <input id="modalQText" type="text" placeholder="e.g. Name a book of the Bible" />
+      </div>
+      <div id="modalAnswers" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+      <div class="control-group" style="justify-content:flex-end;margin-top:0.35rem;">
+        <button type="button" class="btn" id="btnModalCancel">Cancel</button>
+        <button type="button" class="btn btn-gold" id="btnModalSave">Save Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (No browser confirm()) -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Confirm">
+    <div class="modal" style="max-width:400px;">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmBody" style="margin:0;color:#cbd5e1;font-size:0.95rem;"></p>
+      <div class="control-group" style="justify-content:flex-end;margin-top:0.5rem;">
+        <button type="button" class="btn" id="btnConfirmCancel">Cancel</button>
+        <button type="button" class="btn btn-red" id="btnConfirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = "top-five-questions-v1";
+  const DEFAULT_QUESTIONS = [{"text": "Villains of the old testament", "answers": [{"text": "Pharaoh", "points": 5}, {"text": "Jezebel", "points": 4}, {"text": "Haman", "points": 3}, {"text": "Cain", "points": 2}, {"text": "Goliath", "points": 1}]}, {"text": "New testament villains", "answers": [{"text": "Judas Iscariot", "points": 5}, {"text": "Pontius Pilate", "points": 4}, {"text": "Herod the Great", "points": 3}, {"text": "Herod Antipas (Herodias/Salome)", "points": 2}, {"text": "The Pharisees and Sadducees", "points": 1}]}, {"text": "Women of the new testament", "answers": [{"text": "Mary (Mother of Jesus)", "points": 5}, {"text": "Mary Magdalene", "points": 4}, {"text": "Martha", "points": 3}, {"text": "Mary (Martha's sister)", "points": 2}, {"text": "Elizabeth", "points": 1}]}, {"text": "Women of the old testament", "answers": [{"text": "Eve", "points": 5}, {"text": "Sarah", "points": 4}, {"text": "Esther", "points": 3}, {"text": "Ruth", "points": 2}, {"text": "Rebekah", "points": 1}]}, {"text": "Bible verses", "answers": [{"text": "John 3:16", "points": 5}, {"text": "Jeremiah 29:11", "points": 4}, {"text": "Philippians 4:13", "points": 3}, {"text": "Romans 8:28", "points": 2}, {"text": "Psalm 23", "points": 1}]}, {"text": "New testament book", "answers": [{"text": "John", "points": 5}, {"text": "Romans", "points": 4}, {"text": "Matthew", "points": 3}, {"text": "Acts", "points": 2}, {"text": "Revelation", "points": 1}]}, {"text": "Old testament book", "answers": [{"text": "Psalms", "points": 5}, {"text": "Genesis", "points": 4}, {"text": "Proverbs", "points": 3}, {"text": "Isaiah", "points": 2}, {"text": "Exodus", "points": 1}]}, {"text": "Patriachs: Old Testament", "answers": [{"text": "Abraham", "points": 5}, {"text": "Jacob", "points": 4}, {"text": "Joseph", "points": 3}, {"text": "Isaac", "points": 2}, {"text": "Noah", "points": 1}]}, {"text": "Miracles of Jesus", "answers": [{"text": "Feeding of the 5,000", "points": 5}, {"text": "Walking on Water", "points": 4}, {"text": "Raising of Lazarus", "points": 3}, {"text": "Turning Water into Wine", "points": 2}, {"text": "Calming the Storm", "points": 1}]}, {"text": "Sons of Jacob", "answers": [{"text": "Joseph", "points": 5}, {"text": "Judah", "points": 4}, {"text": "Benjamin", "points": 3}, {"text": "Reuben", "points": 2}, {"text": "Levi", "points": 1}]}, {"text": "Disciples of Jesus", "answers": [{"text": "Simon Peter", "points": 5}, {"text": "John", "points": 4}, {"text": "James", "points": 3}, {"text": "Andrew", "points": 2}, {"text": "Matthew", "points": 1}]}, {"text": "Church activities", "answers": [{"text": "Worship Services", "points": 5}, {"text": "Bible Studies, Small Groups", "points": 4}, {"text": "Community Outreach", "points": 3}, {"text": "Fellowship and Social Events", "points": 2}, {"text": "Children's and Youth Programs", "points": 1}]}, {"text": "Hebrew king", "answers": [{"text": "David", "points": 5}, {"text": "Solomon", "points": 4}, {"text": "Saul", "points": 3}, {"text": "Hezekiah", "points": 2}, {"text": "Josiah", "points": 1}]}, {"text": "Old testament prophet", "answers": [{"text": "Moses", "points": 5}, {"text": "Elijah", "points": 4}, {"text": "Isaiah", "points": 3}, {"text": "Jeremiah", "points": 2}, {"text": "Daniel", "points": 1}]}, {"text": "Story from Genesis", "answers": [{"text": "Creation", "points": 5}, {"text": "Adam and Eve / The Fall", "points": 4}, {"text": "Noah's Ark and The Flood", "points": 3}, {"text": "Joseph and His Brothers", "points": 2}, {"text": "Abraham and Isaac", "points": 1}]}, {"text": "Events in the life of Moses", "answers": [{"text": "The Exodus, Parting the Red Sea", "points": 5}, {"text": "Ten Commandments at Mount Sinai", "points": 4}, {"text": "The Burning Bush", "points": 3}, {"text": "The Ten Plagues of Egypt", "points": 2}, {"text": "Moses’ Death on Mount Nebo", "points": 1}]}, {"text": "Story from Daniel", "answers": [{"text": "Daniel in the Lions’ Den", "points": 5}, {"text": "The Fiery Furnace", "points": 4}, {"text": "Writing on the Wall", "points": 3}, {"text": "King's Dream of the Statue", "points": 2}, {"text": "Refusing the King's Food", "points": 1}]}, {"text": "The Gospels", "answers": [{"text": "John", "points": 5}, {"text": "Matthew", "points": 4}, {"text": "Luke", "points": 3}, {"text": "Mark", "points": 2}]}, {"text": "Things people do at church", "answers": [{"text": "Pray", "points": 5}, {"text": "Read the Bible", "points": 4}, {"text": "Sing", "points": 3}, {"text": "Communion", "points": 2}, {"text": "Fellowshipping", "points": 1}]}, {"text": "Characteristics of a good Christian", "answers": [{"text": "Love", "points": 5}, {"text": "Faith", "points": 4}, {"text": "Humility", "points": 3}, {"text": "Patience", "points": 2}, {"text": "Obedience to God", "points": 1}]}, {"text": "Things to grow faith outside of church", "answers": [{"text": "Personal Prayer", "points": 5}, {"text": "Studying the Bible", "points": 4}, {"text": "Small Groups", "points": 3}, {"text": "Serving Others", "points": 2}, {"text": "Personal Worship", "points": 1}]}, {"text": "Christian holidays and observances", "answers": [{"text": "Easter", "points": 5}, {"text": "Christmas", "points": 4}, {"text": "Good Friday", "points": 3}, {"text": "Pentecost", "points": 2}, {"text": "Lent / Ash Wednesday", "points": 1}]}, {"text": "Christian music groups", "answers": [{"text": "Elevation Worship", "points": 5}, {"text": "Hillsong Worship", "points": 4}, {"text": "Bethel Music", "points": 3}, {"text": "Maverick City Music", "points": 2}, {"text": "Casting Crowns", "points": 1}]}, {"text": "Christian Singers", "answers": [{"text": "Lauren Daigle", "points": 5}, {"text": "Carrie Underwood", "points": 4}, {"text": "Kari Jobe", "points": 3}, {"text": "Chris Tomlin", "points": 2}, {"text": "Tauren Wells", "points": 1}]}, {"text": "Adventist Evangelist Preachers", "answers": [{"text": "Doug Batchelor", "points": 5}, {"text": "Mark Finley", "points": 4}, {"text": "Dwight Nelson", "points": 3}, {"text": "Carlton Byrd", "points": 2}, {"text": "David Asscherick", "points": 1}]}, {"text": "Ellen G. White books", "answers": [{"text": "Steps to Christ", "points": 5}, {"text": "The Desire of Ages", "points": 4}, {"text": "The Great Controversy", "points": 3}, {"text": "The Ministry of Healing", "points": 2}, {"text": "Patriarchs and Prophets", "points": 1}]}, {"text": "Adventist teachings", "answers": [{"text": "Seventh-day Sabbath", "points": 5}, {"text": "Second Coming of Jesus", "points": 4}, {"text": "State of the Dead", "points": 3}, {"text": "Investigative Judgment-Heavenly Sanctuary", "points": 2}, {"text": "Gift of Prophecy", "points": 1}]}, {"text": "Numbers mentioned in the Bible", "answers": [{"text": "7", "points": 5}, {"text": "40", "points": 4}, {"text": "12", "points": 3}, {"text": "3", "points": 2}, {"text": "1", "points": 1}]}, {"text": "Animals in the Bible", "answers": [{"text": "Sheep - Lamb", "points": 5}, {"text": "Goat", "points": 4}, {"text": "Lion", "points": 3}, {"text": "Dove", "points": 2}, {"text": "Donkey", "points": 1}]}, {"text": "Food in the Bible", "answers": [{"text": "Bread", "points": 5}, {"text": "Fish", "points": 4}, {"text": "Grape - wine", "points": 3}, {"text": "Figs", "points": 2}, {"text": "Honey", "points": 1}]}, {"text": "Bible cities, locations", "answers": [{"text": "Jerusalem", "points": 5}, {"text": "Bethlehem", "points": 4}, {"text": "Nazareth", "points": 3}, {"text": "Babylon", "points": 2}, {"text": "Mount Sinai", "points": 1}]}, {"text": "Colors in the Bible", "answers": [{"text": "Red", "points": 5}, {"text": "White", "points": 4}, {"text": "Purple", "points": 3}, {"text": "Blue", "points": 2}, {"text": "Gold", "points": 1}]}, {"text": "Psalm", "answers": [{"text": "23", "points": 5}, {"text": "91", "points": 4}, {"text": "51", "points": 3}, {"text": "139", "points": 2}, {"text": "27", "points": 1}]}, {"text": "Jesus' \"I AM\" sayings", "answers": [{"text": "Bread of life", "points": 5}, {"text": "Light of the world", "points": 4}, {"text": "Good shepherd", "points": 3}, {"text": "Way, truth and life", "points": 2}, {"text": "Resurrection and the life", "points": 1}]}, {"text": "Reasons one is Late to Church", "answers": [{"text": "Oversleeping", "points": 5}, {"text": "Difficulty Getting Ready", "points": 4}, {"text": "Forgetting Misjudging Time", "points": 3}, {"text": "Unexpected Disruptions", "points": 2}, {"text": "Traffic, Parking challenges", "points": 1}]}, {"text": "Ways to Show Kindness to Strangers", "answers": [{"text": "Hospitality", "points": 5}, {"text": "Acts of Service", "points": 4}, {"text": "Giving Generously", "points": 3}, {"text": "Encouraging Words", "points": 2}, {"text": "Forgiveness and Compassion", "points": 1}]}, {"text": "Christian Symbols", "answers": [{"text": "Cross", "points": 5}, {"text": "Fish", "points": 4}, {"text": "Dove", "points": 3}, {"text": "Alpha Omega", "points": 2}, {"text": "Lamb", "points": 1}]}, {"text": "New Testament occasions involving eating", "answers": [{"text": "The Last Supper", "points": 5}, {"text": "Feeding of the Five Thousand", "points": 4}, {"text": "Meal at Emmaus", "points": 3}, {"text": "Post-Resurrection Meal with Disciples", "points": 2}, {"text": "Jesus Eats with Tax Collectors", "points": 1}]}, {"text": "Old Testament occasions involving eating", "answers": [{"text": "The Passover Meal", "points": 5}, {"text": "Jacob and Esau", "points": 4}, {"text": "Manna and Quail", "points": 3}, {"text": "Abraham and the Three Visitors", "points": 2}, {"text": "Joseph’s eats with His Brothers", "points": 1}]}, {"text": "Profession mentioned in the Bible", "answers": [{"text": "Shepherd", "points": 5}, {"text": "Fisherman", "points": 4}, {"text": "Carpenter", "points": 3}, {"text": "Tax Collector", "points": 2}, {"text": "Scribe/Teacher", "points": 1}]}];
+  const SOUND_FILES = {"welcome": "sounds/welcome-to-the-show.mp3", "click": "sounds/beep-se.mp3", "reveal": "sounds/answer-button.mp3", "strike": "sounds/error.mp3", "team": "sounds/name-sound.mp3", "question": "sounds/question-sound.mp3", "steal": "sounds/steal-attempt.mp3", "roundComplete": "sounds/round-complete.mp3"};
+
+  // Safe localStorage helpers
+  function loadQuestions() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (_) {}
+    return DEFAULT_QUESTIONS.map(q => ({
+      text: q.text,
+      answers: q.answers.map(a => ({ text: a.text, points: Number(a.points) || 1 }))
+    }));
+  }
+
+  function saveQuestions(list) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+
+  // Audio engine: plays original MP3 files when present (web zip), falls back cleanly to Web Audio synth (Canvas preview)
+  let muted = false;
+  let audioCtx = null;
+  const audioCache = {};
+
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function synth(type) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const tone = (freq, start, dur, wave = "triangle", gainVal = 0.14) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = wave;
+      o.frequency.setValueAtTime(freq, now + start);
+      g.gain.setValueAtTime(0.0001, now + start);
+      g.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(now + start);
+      o.stop(now + start + dur + 0.03);
+    };
+    if (type === "reveal") {
+      tone(523.25, 0, 0.14, "triangle", 0.16);
+      tone(659.25, 0.07, 0.18, "triangle", 0.18);
+      tone(783.99, 0.14, 0.25, "triangle", 0.2);
+    } else if (type === "strike") {
+      tone(155, 0, 0.36, "sawtooth", 0.18);
+      tone(110, 0.04, 0.42, "sawtooth", 0.14);
+    } else if (type === "roundComplete" || type === "welcome") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.08, 0.28, "triangle", 0.15));
+    } else if (type === "steal") {
+      tone(440, 0, 0.12, "square", 0.08);
+      tone(554.37, 0.1, 0.12, "square", 0.08);
+      tone(659.25, 0.2, 0.22, "square", 0.1);
+    } else {
+      tone(660, 0, 0.06, "sine", 0.08);
+    }
+  }
+
+  function playSfx(name) {
+    if (muted) return;
+    if (SOUND_FILES && SOUND_FILES[name]) {
+      try {
+        if (!audioCache[name]) {
+          audioCache[name] = new Audio(SOUND_FILES[name]);
+        }
+        const a = audioCache[name];
+        a.currentTime = 0;
+        const p = a.play();
+        if (p && typeof p.catch === "function") p.catch(() => synth(name));
+        return;
+      } catch (_) {}
+    }
+    synth(name);
+  }
+
+  // App state
+  let allQuestions = loadQuestions();
+  let deck = [];
+  let roundIdx = 0;
+  let teamNames = ["Team 1", "Team 2"];
+  let scores = [0, 0];
+  let pot = 0;
+  let activeTeam = 0; // 0 or 1
+  let phase = "faceoff"; // "faceoff" | "play" | "steal" | "done"
+  let strikes = 0;
+  let revealed = [];
+  let editingIndex = null;
+  let confirmCallback = null;
+  let toastTimer = null;
+
+  // Helpers
+  const $ = id => document.getElementById(id);
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add("hidden"), 2300);
+  }
+
+  function showView(viewId) {
+    ["viewHome", "viewGame", "viewEditor", "viewGameOver"].forEach(id => {
+      $(id).classList.toggle("hidden", id !== viewId);
+    });
+    document.body.classList.toggle("in-game", viewId === "viewGame");
+    if (viewId === "viewHome") updateHomeCount();
+    if (viewId === "viewEditor") renderEditor();
+  }
+
+  function updateHomeCount() {
+    $("homeQuestionCount").textContent = `${allQuestions.length} question${allQuestions.length === 1 ? "" : "s"} ready`;
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // Game lifecycle
+  function startNewGame() {
+    if (!allQuestions.length) {
+      showToast("Add at least 1 question first!");
+      showView("viewEditor");
+      return;
+    }
+    const t1 = $("inputTeam1").value.trim() || "Team 1";
+    const t2 = $("inputTeam2").value.trim() || "Team 2";
+    teamNames = [t1, t2];
+    scores = [0, 0];
+    roundIdx = 0;
+    deck = $("chkShuffle").checked ? shuffleArray(allQuestions) : allQuestions.slice();
+    playSfx("welcome");
+    showView("viewGame");
+    loadRound();
+  }
+
+  function loadRound() {
+    if (roundIdx >= deck.length) {
+      showGameOver();
+      return;
+    }
+    const q = deck[roundIdx];
+    pot = 0;
+    strikes = 0;
+    phase = "faceoff";
+    revealed = q.answers.map(() => false);
+    renderGame();
+  }
+
+  function revealTile(idx) {
+    const q = deck[roundIdx];
+    if (!q || revealed[idx]) return;
+    revealed[idx] = true;
+    const pts = Number(q.answers[idx].points) || 0;
+    if (phase !== "done") pot += pts;
+    playSfx("reveal");
+
+    // Check if all tiles revealed
+    if (revealed.every(Boolean) && phase !== "done") {
+      showToast(`All answers revealed! Award the ${pot}-point pot.`);
+    }
+    renderGame();
+  }
+
+  function revealAll() {
+    const q = deck[roundIdx];
+    if (!q) return;
+    revealed = q.answers.map(() => true);
+    playSfx("reveal");
+    renderGame();
+  }
+
+  function showStrikeOverlay(count) {
+    const ov = $("strikeOverlay");
+    $("strikeXs").textContent = "X".repeat(Math.min(3, Math.max(1, count)));
+    ov.classList.remove("hidden");
+    // Restart animation cleanly
+    void ov.offsetWidth;
+    setTimeout(() => ov.classList.add("hidden"), 1150);
+  }
+
+  function triggerStrike() {
+    if (phase === "done") return;
+    playSfx("strike");
+    if (phase === "faceoff") {
+      showStrikeOverlay(1);
+      showToast("Face-Off miss!");
+      return;
+    }
+    if (phase === "steal") {
+      showStrikeOverlay(1);
+      const original = activeTeam === 0 ? 1 : 0;
+      awardPot(original, `${teamNames[activeTeam]} missed the steal! ${teamNames[original]} keeps ${pot} pts!`);
+      return;
+    }
+    strikes = Math.min(3, strikes + 1);
+    showStrikeOverlay(strikes);
+    if (strikes >= 3) {
+      phase = "steal";
+      activeTeam = activeTeam === 0 ? 1 : 0;
+      playSfx("steal");
+      showToast(`3 strikes! ${teamNames[activeTeam]} gets a chance to STEAL!`);
+    }
+    renderGame();
+  }
+
+  function awardPot(teamIdx, customMsg) {
+    if (phase === "done" && pot === 0) return;
+    const won = pot;
+    scores[teamIdx] += won;
+    pot = 0;
+    phase = "done";
+    playSfx("roundComplete");
+    showToast(customMsg || `${teamNames[teamIdx]} wins ${won} point${won === 1 ? "" : "s"}!`);
+    renderGame();
+  }
+
+  function selectFaceOffWinner(teamIdx) {
+    activeTeam = teamIdx;
+    phase = "play";
+    strikes = 0;
+    playSfx("team");
+    showToast(`${teamNames[teamIdx]} has control of the board!`);
+    renderGame();
+  }
+
+  function renderGame() {
+    const q = deck[roundIdx];
+    if (!q) return;
+
+    $("lblTeam1").textContent = teamNames[0];
+    $("lblTeam2").textContent = teamNames[1];
+    $("scoreTeam1").textContent = scores[0];
+    $("scoreTeam2").textContent = scores[1];
+    $("boxTeam1").classList.toggle("active", phase !== "faceoff" && activeTeam === 0);
+    $("boxTeam2").classList.toggle("active", phase !== "faceoff" && activeTeam === 1);
+    $("turnTeam1").textContent = phase === "steal" && activeTeam === 0 ? "Stealing!" : (phase === "play" && activeTeam === 0 ? "Playing" : "");
+    $("turnTeam2").textContent = phase === "steal" && activeTeam === 1 ? "Stealing!" : (phase === "play" && activeTeam === 1 ? "Playing" : "");
+
+    $("valPot").textContent = pot;
+    $("valRound").textContent = `Round ${roundIdx + 1} / ${deck.length}`;
+    $("questionText").textContent = q.text;
+
+    const badge = $("phaseBadge");
+    badge.className = "phase-badge";
+    if (phase === "faceoff") {
+      badge.textContent = "Face-Off";
+    } else if (phase === "play") {
+      badge.textContent = `${teamNames[activeTeam]}'s Turn`;
+    } else if (phase === "steal") {
+      badge.textContent = `Steal Attempt — ${teamNames[activeTeam]}`;
+      badge.classList.add("steal");
+    } else {
+      badge.textContent = "Round Complete";
+      badge.classList.add("done");
+    }
+
+    // Strike dots
+    for (let i = 1; i <= 3; i++) {
+      $("dot" + i).classList.toggle("on", strikes >= i);
+    }
+
+    // Answer tiles
+    const board = $("answersBoard");
+    board.innerHTML = "";
+    q.answers.forEach((ans, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tile" + (revealed[idx] ? " revealed" : "");
+      btn.setAttribute("aria-label", revealed[idx] ? `${idx + 1}. ${ans.text}, ${ans.points} points` : `Reveal answer ${idx + 1}`);
+      btn.innerHTML = `
+        <div class="tile-inner">
+          <div class="tile-face tile-front">
+            <span class="tile-num-badge">${idx + 1}</span>
+          </div>
+          <div class="tile-face tile-back">
+            <span class="tile-answer-text">${escapeHtml(ans.text)}</span>
+            <span class="tile-pts">${ans.points}</span>
+          </div>
+        </div>`;
+      btn.addEventListener("click", () => revealTile(idx));
+      board.appendChild(btn);
+    });
+
+    // Context action bar
+    const bar = $("actionBar");
+    bar.innerHTML = "";
+    const makeBtn = (label, cls, fn) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `btn ${cls}`;
+      b.textContent = label;
+      b.addEventListener("click", fn);
+      bar.appendChild(b);
+    };
+
+    if (phase === "faceoff") {
+      makeBtn(`${teamNames[0]} Plays`, "btn-cyan", () => selectFaceOffWinner(0));
+      makeBtn(`${teamNames[1]} Plays`, "btn-cyan", () => selectFaceOffWinner(1));
+      makeBtn("Miss (X)", "btn-red", triggerStrike);
+      $("statusTip").textContent = "Flip any matching face-off answer, then pick which team plays the round.";
+    } else if (phase === "play") {
+      makeBtn("Strike (X)", "btn-red", triggerStrike);
+      makeBtn(`Award to ${teamNames[0]}`, "btn-green", () => awardPot(0));
+      makeBtn(`Award to ${teamNames[1]}`, "btn-green", () => awardPot(1));
+      $("statusTip").textContent = "Click cards to reveal answers, or press Strike (X) on a wrong guess. 3 strikes triggers a steal!";
+    } else if (phase === "steal") {
+      makeBtn("Steal Success!", "btn-green", () => awardPot(activeTeam, `${teamNames[activeTeam]} stole ${pot} points!`));
+      makeBtn("Steal Failed (X)", "btn-red", triggerStrike);
+      $("statusTip").textContent = `${teamNames[activeTeam]} gets one guess to steal the ${pot}-point pot!`;
+    } else {
+      $("statusTip").textContent = "Round complete! Reveal any remaining answers or jump to the next question.";
+    }
+  }
+
+  function showGameOver() {
+    $("finalName1").textContent = teamNames[0];
+    $("finalName2").textContent = teamNames[1];
+    $("finalScore1").textContent = scores[0];
+    $("finalScore2").textContent = scores[1];
+    $("finalTeam1").classList.toggle("winner", scores[0] >= scores[1]);
+    $("finalTeam2").classList.toggle("winner", scores[1] >= scores[0]);
+    if (scores[0] > scores[1]) $("winnerTitle").textContent = `${teamNames[0]} Wins!`;
+    else if (scores[1] > scores[0]) $("winnerTitle").textContent = `${teamNames[1]} Wins!`;
+    else $("winnerTitle").textContent = "It's a Tie!";
+    playSfx("roundComplete");
+    showView("viewGameOver");
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[s]));
+  }
+
+  // Question Editor
+  function renderEditor() {
+    const query = ($("editorSearch").value || "").trim().toLowerCase();
+    $("editorCount").textContent = allQuestions.length;
+    const list = $("editorList");
+    list.innerHTML = "";
+
+    const items = allQuestions
+      .map((q, idx) => ({ q, idx }))
+      .filter(({ q }) => {
+        if (!query) return true;
+        return q.text.toLowerCase().includes(query) ||
+          q.answers.some(a => a.text.toLowerCase().includes(query));
+      });
+
+    if (!items.length) {
+      list.innerHTML = `<p style="color:#94a3b8;text-align:center;padding:1.5rem 0;">No matching questions found.</p>`;
+      return;
+    }
+
+    items.forEach(({ q, idx }) => {
+      const card = document.createElement("div");
+      card.className = "q-item";
+      const chips = q.answers.map(a => `<span class="ans-chip">${escapeHtml(a.text)} (${a.points})</span>`).join("");
+      card.innerHTML = `
+        <div class="q-item-top">
+          <div class="q-item-title">${idx + 1}. ${escapeHtml(q.text)}</div>
+          <div class="control-group" style="flex-shrink:0;">
+            <button type="button" class="btn" data-edit="${idx}">Edit</button>
+            <button type="button" class="btn btn-red" data-del="${idx}">Delete</button>
+          </div>
+        </div>
+        <div class="q-item-answers">${chips}</div>`;
+      card.querySelector(`[data-edit="${idx}"]`).addEventListener("click", () => openQuestionModal(idx));
+      card.querySelector(`[data-del="${idx}"]`).addEventListener("click", () => {
+        openConfirm("Delete Question?", `Remove "${q.text}" from your question bank?`, () => {
+          allQuestions.splice(idx, 1);
+          saveQuestions(allQuestions);
+          renderEditor();
+          showToast("Question deleted");
+        });
+      });
+      list.appendChild(card);
+    });
+  }
+
+  function openQuestionModal(idx) {
+    editingIndex = idx;
+    const isEdit = idx !== null;
+    $("qModalTitle").textContent = isEdit ? "Edit Question" : "Add Question";
+    const existing = isEdit ? allQuestions[idx] : { text: "", answers: [] };
+    $("modalQText").value = existing.text || "";
+
+    const container = $("modalAnswers");
+    container.innerHTML = "";
+    for (let i = 0; i < 5; i++) {
+      const a = existing.answers[i] || { text: "", points: 5 - i };
+      const row = document.createElement("div");
+      row.className = "field";
+      row.innerHTML = `
+        <label>Answer ${i + 1}</label>
+        <div class="ans-edit-row">
+          <input type="text" class="m-ans-text" value="${escapeHtml(a.text)}" placeholder="Answer ${i + 1}" />
+          <input type="number" class="m-ans-pts" min="1" max="100" value="${a.points}" title="Points" />
+        </div>`;
+      container.appendChild(row);
+    }
+    $("qModal").classList.remove("hidden");
+    $("modalQText").focus();
+  }
+
+  function saveQuestionModal() {
+    const text = $("modalQText").value.trim();
+    if (!text) {
+      showToast("Please enter a question.");
+      return;
+    }
+    const textInputs = Array.from(document.querySelectorAll(".m-ans-text"));
+    const ptsInputs = Array.from(document.querySelectorAll(".m-ans-pts"));
+    const answers = [];
+    for (let i = 0; i < textInputs.length; i++) {
+      const t = textInputs[i].value.trim();
+      const p = Math.max(1, parseInt(ptsInputs[i].value, 10) || (5 - i));
+      if (t) answers.push({ text: t, points: p });
+    }
+    if (!answers.length) {
+      showToast("Add at least one answer.");
+      return;
+    }
+    if (editingIndex !== null) allQuestions[editingIndex] = { text, answers };
+    else allQuestions.push({ text, answers });
+    saveQuestions(allQuestions);
+    $("qModal").classList.add("hidden");
+    renderEditor();
+    showToast(editingIndex !== null ? "Question updated!" : "Question added!");
+  }
+
+  function openConfirm(title, body, onOk) {
+    $("confirmTitle").textContent = title;
+    $("confirmBody").textContent = body;
+    confirmCallback = onOk;
+    $("confirmModal").classList.remove("hidden");
+  }
+
+  function downloadJson() {
+    const blob = new Blob([JSON.stringify(allQuestions, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "top-five-questions.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Downloaded top-five-questions.json");
+  }
+
+  function handleUploadJson(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!Array.isArray(parsed) || !parsed.length) throw new Error("Invalid format");
+        const valid = parsed.filter(q => q && typeof q.text === "string" && Array.isArray(q.answers) && q.answers.length);
+        if (!valid.length) throw new Error("No valid questions found");
+        allQuestions = valid.map(q => ({
+          text: q.text.trim(),
+          answers: q.answers.slice(0, 5).map((a, i) => ({
+            text: String(a.text || "").trim(),
+            points: Number(a.points) || (5 - i)
+          })).filter(a => a.text)
+        })).filter(q => q.answers.length);
+        saveQuestions(allQuestions);
+        renderEditor();
+        showToast(`Loaded ${allQuestions.length} questions!`);
+      } catch (err) {
+        showToast("Could not read that JSON file.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // Event wiring
+  $("btnStartGame").addEventListener("click", startNewGame);
+  $("btnNavHome").addEventListener("click", () => { playSfx("click"); showView("viewHome"); });
+  $("btnNavEditor").addEventListener("click", () => { playSfx("click"); showView("viewEditor"); });
+  $("btnMute").addEventListener("click", () => {
+    muted = !muted;
+    $("btnMute").textContent = muted ? "Sound: OFF" : "Sound: ON";
+    if (!muted) playSfx("click");
+  });
+
+  $("boxTeam1").addEventListener("click", () => {
+    if (phase === "done") return;
+    activeTeam = 0;
+    if (phase === "faceoff") phase = "play";
+    playSfx("team");
+    renderGame();
+  });
+  $("boxTeam2").addEventListener("click", () => {
+    if (phase === "done") return;
+    activeTeam = 1;
+    if (phase === "faceoff") phase = "play";
+    playSfx("team");
+    renderGame();
+  });
+
+  $("btnRevealAll").addEventListener("click", revealAll);
+  $("btnNextQuestion").addEventListener("click", () => {
+    playSfx("question");
+    roundIdx += 1;
+    loadRound();
+  });
+
+  $("btnPlayAgain").addEventListener("click", startNewGame);
+  $("btnBackMenu").addEventListener("click", () => showView("viewHome"));
+
+  $("btnAddQuestion").addEventListener("click", () => openQuestionModal(null));
+  $("editorSearch").addEventListener("input", renderEditor);
+  $("btnDownloadJson").addEventListener("click", downloadJson);
+  $("btnUploadJson").addEventListener("click", () => $("fileUploadJson").click());
+  $("fileUploadJson").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    handleUploadJson(file);
+    e.target.value = "";
+  });
+  $("btnResetDefaults").addEventListener("click", () => {
+    openConfirm("Reset Questions?", "Restore the original 40 default questions? Any edits will be replaced.", () => {
+      allQuestions = DEFAULT_QUESTIONS.map(q => ({
+        text: q.text,
+        answers: q.answers.map(a => ({ text: a.text, points: Number(a.points) || 1 }))
+      }));
+      saveQuestions(allQuestions);
+      renderEditor();
+      showToast("Restored 40 default questions.");
+    });
+  });
+
+  $("btnModalCancel").addEventListener("click", () => $("qModal").classList.add("hidden"));
+  $("btnModalSave").addEventListener("click", saveQuestionModal);
+  $("btnConfirmCancel").addEventListener("click", () => {
+    $("confirmModal").classList.add("hidden");
+    confirmCallback = null;
+  });
+  $("btnConfirmOk").addEventListener("click", () => {
+    const cb = confirmCallback;
+    confirmCallback = null;
+    $("confirmModal").classList.add("hidden");
+    if (cb) cb();
+  });
+
+  // Keyboard shortcuts during gameplay (1-5 to flip tiles, X for strike)
+  document.addEventListener("keydown", e => {
+    if ($("viewGame").classList.contains("hidden")) return;
+    if (!$("qModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (["1", "2", "3", "4", "5"].includes(e.key)) {
+      const idx = parseInt(e.key, 10) - 1;
+      if (deck[roundIdx] && deck[roundIdx].answers[idx]) revealTile(idx);
+    } else if (e.key.toLowerCase() === "x") {
+      triggerStrike();
+    }
+  });
+
+  // Initial load
+  updateHomeCount();
+})();
+</script>
+</body>
+</html>
