@@ -869,9 +869,9 @@
         <h2>Question Bank (<span id="editorCount">0</span>)</h2>
         <div class="control-group">
           <button type="button" class="btn btn-gold" id="btnAddQuestion">+ Add Question</button>
-          <button type="button" class="btn" id="btnDownloadJson">Download JSON</button>
-          <button type="button" class="btn" id="btnUploadJson">Upload JSON</button>
-          <input type="file" id="fileUploadJson" accept=".json,application/json" class="hidden" />
+          <button type="button" class="btn" id="btnDownloadTxt">Download TXT</button>
+          <button type="button" class="btn" id="btnUploadTxt">Upload TXT</button>
+          <input type="file" id="fileUploadTxt" accept=".txt,text/plain" class="hidden" />
           <button type="button" class="btn" id="btnResetDefaults">Reset Defaults</button>
         </div>
       </div>
@@ -1421,40 +1421,76 @@
     $("confirmModal").classList.remove("hidden");
   }
 
-  function downloadJson() {
-    const blob = new Blob([JSON.stringify(allQuestions, null, 2)], { type: "application/json" });
+  function formatQuestionsAsTxt(list) {
+    return list.map(q => {
+      const lines = [q.text.trim()];
+      q.answers.forEach(a => {
+        lines.push(`${a.text.trim()} | ${a.points}`);
+      });
+      return lines.join("\n");
+    }).join("\n\n") + "\n";
+  }
+
+  function parseQuestionsTxt(rawText) {
+    const blocks = String(rawText || "")
+      .replace(/^\uFEFF/, "")
+      .replace(/\r\n?/g, "\n")
+      .split(/\n\s*\n+/)
+      .map(b => b.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#")))
+      .filter(lines => lines.length >= 2);
+
+    return blocks.map(lines => {
+      const qText = lines[0].replace(/^(?:Q|Question)\s*\d*\s*[:.)-]\s*/i, "").trim();
+      const answers = lines.slice(1, 6).map((line, i) => {
+        const cleaned = line.replace(/^\d+\s*[.):-]\s*/, "").trim();
+        let text = cleaned;
+        let points = 5 - i;
+        if (cleaned.includes("|")) {
+          const parts = cleaned.split("|");
+          const maybePts = Number(parts[parts.length - 1].trim());
+          if (!Number.isNaN(maybePts) && maybePts > 0) {
+            points = maybePts;
+            text = parts.slice(0, -1).join("|").trim();
+          }
+        } else {
+          const dashMatch = cleaned.match(/^(.*?)\s+[-–—]\s+(\d+)$/);
+          if (dashMatch) {
+            text = dashMatch[1].trim();
+            points = Number(dashMatch[2]) || points;
+          }
+        }
+        return { text, points: Math.max(1, Math.round(points)) };
+      }).filter(a => a.text);
+      return { text: qText, answers };
+    }).filter(q => q.text && q.answers.length);
+  }
+
+  function downloadTxt() {
+    const blob = new Blob([formatQuestionsAsTxt(allQuestions)], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "top-five-questions.json";
+    a.download = "top-five-questions.txt";
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast("Downloaded top-five-questions.json");
+    showToast("Downloaded top-five-questions.txt");
   }
 
-  function handleUploadJson(file) {
+  function handleUploadTxt(file) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result));
-        if (!Array.isArray(parsed) || !parsed.length) throw new Error("Invalid format");
-        const valid = parsed.filter(q => q && typeof q.text === "string" && Array.isArray(q.answers) && q.answers.length);
-        if (!valid.length) throw new Error("No valid questions found");
-        allQuestions = valid.map(q => ({
-          text: q.text.trim(),
-          answers: q.answers.slice(0, 5).map((a, i) => ({
-            text: String(a.text || "").trim(),
-            points: Number(a.points) || (5 - i)
-          })).filter(a => a.text)
-        })).filter(q => q.answers.length);
+        const parsed = parseQuestionsTxt(String(reader.result));
+        if (!parsed.length) throw new Error("No valid questions found");
+        allQuestions = parsed;
         saveQuestions(allQuestions);
         renderEditor();
         showToast(`Loaded ${allQuestions.length} questions!`);
       } catch (err) {
-        showToast("Could not read that JSON file.");
+        showToast("Could not read that TXT file.");
       }
     };
     reader.readAsText(file);
@@ -1507,11 +1543,11 @@
 
   $("btnAddQuestion").addEventListener("click", () => openQuestionModal(null));
   $("editorSearch").addEventListener("input", renderEditor);
-  $("btnDownloadJson").addEventListener("click", downloadJson);
-  $("btnUploadJson").addEventListener("click", () => $("fileUploadJson").click());
-  $("fileUploadJson").addEventListener("change", e => {
+  $("btnDownloadTxt").addEventListener("click", downloadTxt);
+  $("btnUploadTxt").addEventListener("click", () => $("fileUploadTxt").click());
+  $("fileUploadTxt").addEventListener("change", e => {
     const file = e.target.files && e.target.files[0];
-    handleUploadJson(file);
+    handleUploadTxt(file);
     e.target.value = "";
   });
   $("btnResetDefaults").addEventListener("click", () => {
