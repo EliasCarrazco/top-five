@@ -774,7 +774,211 @@
     .tile { height: 60px; }
     .controls-panel { justify-content: center; }
   }
+
+  /* 4-player + Online Lobby styles */
+  .count-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: rgba(5, 11, 31, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+  }
+  .count-pill {
+    border: none;
+    border-radius: 999px;
+    padding: 0.42rem 0.9rem;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #cbd5e1;
+    background: transparent;
+    transition: all 0.15s ease;
+  }
+  .count-pill.active {
+    background: linear-gradient(180deg, #fde68a, var(--gold));
+    color: #0b1120;
+    box-shadow: 0 2px 10px var(--gold-glow);
+  }
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 0.85rem;
+    width: 100%;
+    max-width: 780px;
+  }
+  .teams-grid.two-col {
+    grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
+    align-items: center;
+  }
+  .teams-grid.four-col {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+  .team-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+  .team-card-head label { margin-bottom: 0; }
+  .mini-remove {
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-remove:hover { background: rgba(239, 68, 68, 0.35); color: #fff; }
+  .scoreboard-row.multi {
+    grid-template-columns: 1fr 1fr auto 1fr 1fr;
+  }
+  .scoreboard-row.three {
+    grid-template-columns: 1fr 1fr auto 1fr;
+  }
+  .scoreboard-row.multi .score-box,
+  .scoreboard-row.three .score-box {
+    padding: 0.45rem 0.55rem;
+  }
+  .scoreboard-row.multi .team-score,
+  .scoreboard-row.three .team-score {
+    font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  }
+  .final-scores.multi {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+  .room-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    background: rgba(15, 23, 42, 0.88);
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+  }
+  .lobby-wrap {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem 0 2rem;
+  }
+  .lobby-card {
+    background: var(--panel-strong);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  }
+  .lobby-card h3 {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+  }
+  .local-player-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .local-player-row input {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(5, 11, 31, 0.85);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .lobby-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .room-code-big {
+    font-size: clamp(1.9rem, 5vw, 2.7rem);
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-align: center;
+    background: rgba(5, 11, 31, 0.88);
+    border: 2px dashed rgba(251, 191, 36, 0.6);
+    border-radius: 14px;
+    padding: 0.65rem 1rem;
+    margin: 0.45rem 0 0.75rem;
+  }
+  .roster-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.55rem;
+    margin: 0.5rem 0 0.9rem;
+  }
+  .roster-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  .roster-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.12rem 0.42rem;
+    border-radius: 999px;
+  }
+  .guest-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.14);
+    color: #bae6fd;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+  @media (max-width: 720px) {
+    .teams-grid, .teams-grid.two-col, .teams-grid.four-col, .lobby-split {
+      grid-template-columns: 1fr;
+    }
+    .scoreboard-row.multi, .scoreboard-row.three {
+      grid-template-columns: 1fr 1fr;
+    }
+    .scoreboard-row.multi .pot-box, .scoreboard-row.three .pot-box {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+  }
 </style>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -782,6 +986,8 @@
     <div class="top-actions">
       <button type="button" class="btn" id="btnNavEditor">Edit Questions</button>
       <button type="button" class="btn" id="btnNavHome">Menu</button>
+      <span class="room-badge hidden" id="roomBadge">ROOM -----</span>
+      <button type="button" class="btn btn-red hidden" id="btnLeaveRoom">Leave Room</button>
       <button type="button" class="btn" id="btnMusic" aria-label="Toggle background music">Music: ON</button>
       <button type="button" class="btn" id="btnMute" aria-label="Toggle sound">Sound: ON</button>
     </div>
@@ -791,19 +997,15 @@
     <!-- TITLE SCREEN -->
     <section id="viewHome" class="title-hero">
       <h1 class="game-logo">Top Five</h1>
-      <p class="subtitle">Choose Teams &amp; Get Ready to Play</p>
+      <p class="subtitle">2–4 Players · Local &amp; Online Room Play</p>
 
-      <div class="vs-row">
-        <div class="team-card">
-          <label for="inputTeam1">Team 1</label>
-          <input id="inputTeam1" type="text" maxlength="24" value="Team 1" placeholder="Enter Team 1 name" />
-        </div>
-        <div class="vs-badge">VS</div>
-        <div class="team-card">
-          <label for="inputTeam2">Team 2</label>
-          <input id="inputTeam2" type="text" maxlength="24" value="Team 2" placeholder="Enter Team 2 name" />
-        </div>
+      <div class="count-pills" role="group" aria-label="Number of players or teams">
+        <button type="button" class="count-pill active" data-count="2">2 Players</button>
+        <button type="button" class="count-pill" data-count="3">3 Players</button>
+        <button type="button" class="count-pill" data-count="4">4 Players</button>
       </div>
+
+      <div class="teams-grid two-col" id="homeTeamsGrid"></div>
 
       <div class="options-bar">
         <label class="toggle-pill">
@@ -813,30 +1015,68 @@
         <span class="q-count-badge" id="homeQuestionCount">40 questions ready</span>
       </div>
 
-      <div class="control-group">
-        <button type="button" class="btn btn-gold btn-lg" id="btnStartGame">Start New Game</button>
+      <div class="control-group" style="justify-content:center;">
+        <button type="button" class="btn btn-gold btn-lg" id="btnStartGame">Start Local Game</button>
+        <button type="button" class="btn btn-cyan btn-lg" id="btnOpenOnline">Play Online</button>
+      </div>
+    </section>
+
+    <!-- ONLINE LOBBY -->
+    <section id="viewLobby" class="lobby-wrap hidden">
+      <div style="text-align:center;">
+        <h2 class="game-logo" style="font-size:clamp(2rem,5vw,3rem);margin:0;">Online Room</h2>
+        <p class="subtitle" style="margin:0.25rem 0 0;">Host creates a room code • Up to 4 players total • Add extra players on any device</p>
+      </div>
+
+      <div class="lobby-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.55rem;">
+          <h3 style="margin:0;">Players on This Device</h3>
+          <button type="button" class="btn btn-cyan" id="btnAddDevicePlayer" style="padding:0.38rem 0.8rem;font-size:0.82rem;">+ Add Player</button>
+        </div>
+        <div id="devicePlayersList"></div>
+      </div>
+
+      <div id="lobbyChoiceRow" class="lobby-split">
+        <div class="lobby-card">
+          <h3>Host a Room</h3>
+          <p style="margin:0 0 0.85rem;color:#cbd5e1;font-size:0.9rem;">Create a room code to share. As the host, you reveal answers, mark strikes, and award points.</p>
+          <button type="button" class="btn btn-gold" id="btnHostRoom" style="width:100%;">Create Room Code</button>
+        </div>
+        <div class="lobby-card">
+          <h3>Join a Room</h3>
+          <input id="inputJoinCode" type="text" maxlength="8" placeholder="Enter room code" style="width:100%;padding:0.6rem 0.8rem;border-radius:10px;border:1px solid rgba(148,163,184,0.4);background:rgba(5,11,31,0.88);color:#fff;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;text-align:center;margin-bottom:0.65rem;" />
+          <button type="button" class="btn btn-cyan" id="btnJoinRoom" style="width:100%;">Join Room</button>
+        </div>
+      </div>
+
+      <div id="lobbyActiveCard" class="lobby-card hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+          <h3 style="margin:0;" id="lobbyStatusLabel">Waiting for players...</h3>
+          <span class="room-badge" id="lobbyRoomCount">0 / 4 Players</span>
+        </div>
+        <div class="room-code-big" id="lobbyRoomCode">-----</div>
+        <div class="control-group" style="justify-content:center;margin-bottom:0.75rem;">
+          <button type="button" class="btn" id="btnCopyCode">Copy Code</button>
+          <button type="button" class="btn" id="btnCopyLink">Copy Invite Link</button>
+        </div>
+        <div class="roster-list" id="lobbyRoster"></div>
+        <div class="control-group" style="justify-content:center;">
+          <button type="button" class="btn btn-gold btn-lg hidden" id="btnHostStartOnline" disabled>Start Game (Need 2+ Players)</button>
+          <span class="guest-note hidden" id="guestWaitingNote">Waiting for host to start the game...</span>
+          <button type="button" class="btn btn-red" id="btnCancelLobby">Leave Room</button>
+        </div>
+      </div>
+
+      <p id="lobbyError" class="hidden" style="margin:0;text-align:center;color:#fca5a5;font-weight:800;font-size:0.9rem;"></p>
+
+      <div style="text-align:center;">
+        <button type="button" class="btn" id="btnLobbyBack">← Back to Menu</button>
       </div>
     </section>
 
     <!-- GAME BOARD -->
     <section id="viewGame" class="game-layout hidden">
-      <div class="scoreboard-row">
-        <div class="score-box" id="boxTeam1" role="button" tabindex="0" title="Click to set active turn">
-          <div class="team-label" id="lblTeam1">Team 1</div>
-          <div class="team-score" id="scoreTeam1">0</div>
-          <div class="turn-tag" id="turnTeam1"></div>
-        </div>
-        <div class="pot-box">
-          <div class="pot-label">Round Pot</div>
-          <div class="pot-value" id="valPot">0</div>
-          <div class="round-meta" id="valRound">Round 1 / 40</div>
-        </div>
-        <div class="score-box" id="boxTeam2" role="button" tabindex="0" title="Click to set active turn">
-          <div class="team-label" id="lblTeam2">Team 2</div>
-          <div class="team-score" id="scoreTeam2">0</div>
-          <div class="turn-tag" id="turnTeam2"></div>
-        </div>
-      </div>
+      <div class="scoreboard-row" id="scoreboardRow"></div>
 
       <div class="question-banner">
         <div class="phase-badge" id="phaseBadge">Face-Off</div>
@@ -854,10 +1094,11 @@
 
         <div class="control-group" id="actionBar"></div>
 
-        <div class="control-group">
+        <div class="control-group" id="hostUtilityBar">
           <button type="button" class="btn" id="btnRevealAll">Reveal All</button>
           <button type="button" class="btn btn-cyan" id="btnNextQuestion">Next Question →</button>
         </div>
+        <div class="guest-note hidden" id="guestBoardNote">Host controls the board — live view synced!</div>
 
         <p class="status-tip" id="statusTip">Click any numbered card to flip it open.</p>
       </div>
@@ -882,16 +1123,7 @@
     <!-- GAME OVER -->
     <section id="viewGameOver" class="gameover-card hidden">
       <h2 id="winnerTitle">Game Over!</h2>
-      <div class="final-scores">
-        <div class="final-pill" id="finalTeam1">
-          <div class="name" id="finalName1">Team 1</div>
-          <div class="pts" id="finalScore1">0</div>
-        </div>
-        <div class="final-pill" id="finalTeam2">
-          <div class="name" id="finalName2">Team 2</div>
-          <div class="pts" id="finalScore2">0</div>
-        </div>
-      </div>
+      <div class="final-scores" id="finalScoresGrid"></div>
       <div class="control-group" style="justify-content:center;">
         <button type="button" class="btn btn-gold btn-lg" id="btnPlayAgain">Play Again</button>
         <button type="button" class="btn btn-lg" id="btnBackMenu">Main Menu</button>
@@ -1052,20 +1284,36 @@
     synth(name);
   }
 
-  // App state
+  // App state (2–4 players, local & online + shared-device players)
+  const MAX_PLAYERS = 4;
+  const ROOM_PREFIX = "topfive-arena-";
   let allQuestions = loadQuestions();
+  let localNames = ["Player 1", "Player 2"];
   let deck = [];
   let roundIdx = 0;
-  let teamNames = ["Team 1", "Team 2"];
+  let teamNames = ["Player 1", "Player 2"];
   let scores = [0, 0];
   let pot = 0;
-  let activeTeam = 0; // 0 or 1
+  let activeTeam = 0;
+  let originalTeam = 0;
   let phase = "faceoff"; // "faceoff" | "play" | "steal" | "done"
   let strikes = 0;
   let revealed = [];
   let editingIndex = null;
   let confirmCallback = null;
   let toastTimer = null;
+
+  // Online multiplayer state (PeerJS)
+  let appMode = "local"; // "local" | "lobby" | "online"
+  let netRole = null; // null | "host" | "guest"
+  let peer = null;
+  let hostConn = null;
+  let guestConns = new Map();
+  let roomCode = "";
+  let myOwnerId = "host";
+  let deviceNames = [""];
+  let lobbyPlayers = []; // { id, name, ownerId }
+  let currentView = "viewHome";
 
   // Helpers
   const $ = id => document.getElementById(id);
@@ -1079,12 +1327,70 @@
   }
 
   function showView(viewId) {
-    ["viewHome", "viewGame", "viewEditor", "viewGameOver"].forEach(id => {
+    currentView = viewId;
+    ["viewHome", "viewLobby", "viewGame", "viewEditor", "viewGameOver"].forEach(id => {
       $(id).classList.toggle("hidden", id !== viewId);
     });
     document.body.classList.toggle("in-game", viewId === "viewGame");
-    if (viewId === "viewHome") updateHomeCount();
+    const onlineActive = appMode === "online" && Boolean(roomCode);
+    $("roomBadge").classList.toggle("hidden", !onlineActive);
+    $("btnLeaveRoom").classList.toggle("hidden", !onlineActive);
+    if (onlineActive) $("roomBadge").textContent = `ROOM ${roomCode}`;
+    $("btnNavEditor").classList.toggle("hidden", onlineActive && netRole === "guest");
+    if (viewId === "viewHome") {
+      updateHomeCount();
+      renderHomeTeams();
+    }
+    if (viewId === "viewLobby") renderLobby();
     if (viewId === "viewEditor") renderEditor();
+  }
+
+  function renderHomeTeams() {
+    const grid = $("homeTeamsGrid");
+    if (!grid) return;
+    document.querySelectorAll(".count-pill").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.count) === localNames.length);
+    });
+    grid.className = "teams-grid" + (localNames.length === 2 ? " two-col" : " four-col");
+    grid.innerHTML = "";
+    localNames.forEach((name, idx) => {
+      if (localNames.length === 2 && idx === 1) {
+        const vs = document.createElement("div");
+        vs.className = "vs-badge";
+        vs.textContent = "VS";
+        grid.appendChild(vs);
+      }
+      const card = document.createElement("div");
+      card.className = "team-card";
+      const head = document.createElement("div");
+      head.className = "team-card-head";
+      const lbl = document.createElement("label");
+      lbl.textContent = `Player / Team ${idx + 1}`;
+      lbl.setAttribute("for", `inputTeam${idx}`);
+      head.appendChild(lbl);
+      if (localNames.length > 2) {
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "mini-remove";
+        rm.textContent = "×";
+        rm.title = `Remove Player ${idx + 1}`;
+        rm.addEventListener("click", () => {
+          localNames.splice(idx, 1);
+          renderHomeTeams();
+        });
+        head.appendChild(rm);
+      }
+      const inp = document.createElement("input");
+      inp.id = `inputTeam${idx}`;
+      inp.type = "text";
+      inp.maxLength = 24;
+      inp.value = name;
+      inp.placeholder = `Player ${idx + 1}`;
+      inp.addEventListener("input", e => { localNames[idx] = e.target.value; });
+      card.appendChild(head);
+      card.appendChild(inp);
+      grid.appendChild(card);
+    });
   }
 
   function updateHomeCount() {
@@ -1100,17 +1406,57 @@
     return copy;
   }
 
+  // Online sync helpers
+  function isOnlineGuest() { return appMode === "online" && netRole === "guest"; }
+  function isOnlineHost() { return appMode === "online" && netRole === "host"; }
+
+  function broadcastToGuests(payload) {
+    if (netRole !== "host") return;
+    guestConns.forEach(conn => {
+      if (conn && conn.open) {
+        try { conn.send(payload); } catch (_) {}
+      }
+    });
+  }
+
+  function broadcastGameState(sfx = null, strikeAnim = 0) {
+    if (!isOnlineHost()) return;
+    broadcastToGuests({
+      type: "STATE_SYNC",
+      view: currentView,
+      sfx,
+      strikeAnim,
+      state: {
+        teamNames,
+        scores,
+        pot,
+        activeTeam,
+        originalTeam,
+        phase,
+        strikes,
+        revealed,
+        roundIdx,
+        deckLength: deck.length,
+        question: deck[roundIdx] || null
+      }
+    });
+  }
+
   // Game lifecycle
   function startNewGame() {
+    if (isOnlineGuest()) return;
     if (!allQuestions.length) {
       showToast("Add at least 1 question first!");
       showView("viewEditor");
       return;
     }
-    const t1 = $("inputTeam1").value.trim() || "Team 1";
-    const t2 = $("inputTeam2").value.trim() || "Team 2";
-    teamNames = [t1, t2];
-    scores = [0, 0];
+    if (isOnlineHost()) {
+      teamNames = lobbyPlayers.map((p, i) => (p.name || "").trim() || `Player ${i + 1}`);
+    } else {
+      appMode = "local";
+      teamNames = localNames.map((n, i) => (n || "").trim() || `Player ${i + 1}`);
+    }
+    scores = teamNames.map(() => 0);
     roundIdx = 0;
     deck = $("chkShuffle").checked ? shuffleArray(allQuestions) : allQuestions.slice();
     startBgMusic();
@@ -1129,9 +1475,11 @@
     phase = "faceoff";
     revealed = q.answers.map(() => false);
     renderGame();
+    broadcastGameState("question");
   }
 
   function revealTile(idx) {
+    if (isOnlineGuest()) return;
     const q = deck[roundIdx];
     if (!q || revealed[idx]) return;
     revealed[idx] = true;
@@ -1139,19 +1487,21 @@
     if (phase !== "done") pot += pts;
     playSfx("reveal");
 
-    // Check if all tiles revealed
     if (revealed.every(Boolean) && phase !== "done") {
       showToast(`All answers revealed! Award the ${pot}-point pot.`);
     }
     renderGame();
+    broadcastGameState("reveal");
   }
 
   function revealAll() {
+    if (isOnlineGuest()) return;
     const q = deck[roundIdx];
     if (!q) return;
     revealed = q.answers.map(() => true);
     playSfx("reveal");
     renderGame();
+    broadcastGameState("reveal");
   }
 
   function showStrikeOverlay(count) {
@@ -1164,65 +1514,111 @@
   }
 
   function triggerStrike() {
-    if (phase === "done") return;
+    if (isOnlineGuest() || phase === "done") return;
     playSfx("strike");
     if (phase === "faceoff") {
       showStrikeOverlay(1);
       showToast("Face-Off miss!");
+      broadcastGameState("strike", 1);
       return;
     }
     if (phase === "steal") {
       showStrikeOverlay(1);
-      const original = activeTeam === 0 ? 1 : 0;
-      awardPot(original, `${teamNames[activeTeam]} missed the steal! ${teamNames[original]} keeps ${pot} pts!`);
+      awardPot(originalTeam, `${teamNames[activeTeam]} missed the steal! ${teamNames[originalTeam]} keeps ${pot} pts!`, 1);
       return;
     }
     strikes = Math.min(3, strikes + 1);
     showStrikeOverlay(strikes);
+    let sfx = "strike";
     if (strikes >= 3) {
+      originalTeam = activeTeam;
       phase = "steal";
-      activeTeam = activeTeam === 0 ? 1 : 0;
+      activeTeam = (activeTeam + 1) % teamNames.length;
+      sfx = "steal";
       playSfx("steal");
       showToast(`3 strikes! ${teamNames[activeTeam]} gets a chance to STEAL!`);
     }
     renderGame();
+    broadcastGameState(sfx, strikes);
   }
 
-  function awardPot(teamIdx, customMsg) {
-    if (phase === "done" && pot === 0) return;
+  function awardPot(teamIdx, customMsg, strikeAnim = 0) {
+    if (isOnlineGuest() || (phase === "done" && pot === 0)) return;
     const won = pot;
-    scores[teamIdx] += won;
+    scores[teamIdx] = (scores[teamIdx] || 0) + won;
     pot = 0;
     phase = "done";
     playSfx("roundComplete");
     showToast(customMsg || `${teamNames[teamIdx]} wins ${won} point${won === 1 ? "" : "s"}!`);
     renderGame();
+    broadcastGameState("roundComplete", strikeAnim);
   }
 
   function selectFaceOffWinner(teamIdx) {
+    if (isOnlineGuest()) return;
     activeTeam = teamIdx;
+    originalTeam = teamIdx;
     phase = "play";
     strikes = 0;
     playSfx("team");
     showToast(`${teamNames[teamIdx]} has control of the board!`);
     renderGame();
+    broadcastGameState("team");
   }
 
+  let guestSyncedQuestion = null;
+  let guestDeckLength = 0;
+
   function renderGame() {
-    const q = deck[roundIdx];
+    const isGuest = isOnlineGuest();
+    const q = isGuest ? guestSyncedQuestion : deck[roundIdx];
     if (!q) return;
+    const totalRounds = isGuest ? guestDeckLength : deck.length;
 
-    $("lblTeam1").textContent = teamNames[0];
-    $("lblTeam2").textContent = teamNames[1];
-    $("scoreTeam1").textContent = scores[0];
-    $("scoreTeam2").textContent = scores[1];
-    $("boxTeam1").classList.toggle("active", phase !== "faceoff" && activeTeam === 0);
-    $("boxTeam2").classList.toggle("active", phase !== "faceoff" && activeTeam === 1);
-    $("turnTeam1").textContent = phase === "steal" && activeTeam === 0 ? "Stealing!" : (phase === "play" && activeTeam === 0 ? "Playing" : "");
-    $("turnTeam2").textContent = phase === "steal" && activeTeam === 1 ? "Stealing!" : (phase === "play" && activeTeam === 1 ? "Playing" : "");
+    // Dynamic 2–4 player scoreboard with centered Round Pot
+    const sb = $("scoreboardRow");
+    sb.className = "scoreboard-row" + (teamNames.length === 4 ? " multi" : (teamNames.length === 3 ? " three" : ""));
+    sb.innerHTML = "";
+    const potPosition = Math.ceil(teamNames.length / 2);
 
-    $("valPot").textContent = pot;
-    $("valRound").textContent = `Round ${roundIdx + 1} / ${deck.length}`;
+    const makePot = () => {
+      const potBox = document.createElement("div");
+      potBox.className = "pot-box";
+      potBox.innerHTML = `
+        <div class="pot-label">Round Pot</div>
+        <div class="pot-value">${pot}</div>
+        <div class="round-meta">Round ${roundIdx + 1} / ${totalRounds}</div>`;
+      return potBox;
+    };
+
+    teamNames.forEach((name, idx) => {
+      if (idx === potPosition) sb.appendChild(makePot());
+      const box = document.createElement("div");
+      box.className = "score-box" + (phase !== "faceoff" && activeTeam === idx ? " active" : "");
+      if (!isGuest) {
+        box.setAttribute("role", "button");
+        box.tabIndex = 0;
+        box.title = "Click to set active player/team";
+        box.addEventListener("click", () => {
+          if (phase === "done") return;
+          activeTeam = idx;
+          if (phase === "faceoff") {
+            originalTeam = idx;
+            phase = "play";
+          }
+          playSfx("team");
+          renderGame();
+          broadcastGameState("team");
+        });
+      }
+      const turnText = phase === "steal" && activeTeam === idx ? "Stealing!" : (phase === "play" && activeTeam === idx ? "Playing" : "");
+      box.innerHTML = `
+        <div class="team-label">${escapeHtml(name)}</div>
+        <div class="team-score">${scores[idx] || 0}</div>
+        <div class="turn-tag">${turnText}</div>`;
+      sb.appendChild(box);
+    });
+
     $("questionText").textContent = q.text;
 
     const badge = $("phaseBadge");
@@ -1230,27 +1626,26 @@
     if (phase === "faceoff") {
       badge.textContent = "Face-Off";
     } else if (phase === "play") {
-      badge.textContent = `${teamNames[activeTeam]}'s Turn`;
+      badge.textContent = `${teamNames[activeTeam] || "Player"}'s Turn`;
     } else if (phase === "steal") {
-      badge.textContent = `Steal Attempt — ${teamNames[activeTeam]}`;
+      badge.textContent = `Steal Attempt — ${teamNames[activeTeam] || "Player"}`;
       badge.classList.add("steal");
     } else {
       badge.textContent = "Round Complete";
       badge.classList.add("done");
     }
 
-    // Strike dots
     for (let i = 1; i <= 3; i++) {
       $("dot" + i).classList.toggle("on", strikes >= i);
     }
 
-    // Answer tiles
     const board = $("answersBoard");
     board.innerHTML = "";
     q.answers.forEach((ans, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tile" + (revealed[idx] ? " revealed" : "");
+      btn.disabled = isGuest;
       btn.setAttribute("aria-label", revealed[idx] ? `${idx + 1}. ${ans.text}, ${ans.points} points` : `Reveal answer ${idx + 1}`);
       btn.innerHTML = `
         <div class="tile-inner">
@@ -1262,13 +1657,20 @@
             <span class="tile-pts">${ans.points}</span>
           </div>
         </div>`;
-      btn.addEventListener("click", () => revealTile(idx));
+      if (!isGuest) btn.addEventListener("click", () => revealTile(idx));
       board.appendChild(btn);
     });
 
-    // Context action bar
     const bar = $("actionBar");
     bar.innerHTML = "";
+    $("hostUtilityBar").classList.toggle("hidden", isGuest);
+    $("guestBoardNote").classList.toggle("hidden", !isGuest);
+
+    if (isGuest) {
+      $("statusTip").textContent = "Watch the board live as the host flips answers and awards points!";
+      return;
+    }
+
     const makeBtn = (label, cls, fn) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -1279,18 +1681,26 @@
     };
 
     if (phase === "faceoff") {
-      makeBtn(`${teamNames[0]} Plays`, "btn-cyan", () => selectFaceOffWinner(0));
-      makeBtn(`${teamNames[1]} Plays`, "btn-cyan", () => selectFaceOffWinner(1));
+      teamNames.forEach((name, idx) => makeBtn(`${name} Plays`, "btn-cyan", () => selectFaceOffWinner(idx)));
       makeBtn("Miss (X)", "btn-red", triggerStrike);
-      $("statusTip").textContent = "Flip any matching face-off answer, then pick which team plays the round.";
+      $("statusTip").textContent = "Flip any matching face-off answer, then pick which player/team plays the round.";
     } else if (phase === "play") {
       makeBtn("Strike (X)", "btn-red", triggerStrike);
-      makeBtn(`Award to ${teamNames[0]}`, "btn-green", () => awardPot(0));
-      makeBtn(`Award to ${teamNames[1]}`, "btn-green", () => awardPot(1));
-      $("statusTip").textContent = "Click cards to reveal answers, or press Strike (X) on a wrong guess. 3 strikes triggers a steal!";
+      teamNames.forEach((name, idx) => makeBtn(`Award ${name}`, "btn-green", () => awardPot(idx)));
+      $("statusTip").textContent = "Click cards to reveal answers, or press Strike (X). 3 strikes triggers a steal!";
     } else if (phase === "steal") {
       makeBtn("Steal Success!", "btn-green", () => awardPot(activeTeam, `${teamNames[activeTeam]} stole ${pot} points!`));
       makeBtn("Steal Failed (X)", "btn-red", triggerStrike);
+      if (teamNames.length > 2) {
+        makeBtn("Next Stealer", "btn-cyan", () => {
+          do {
+            activeTeam = (activeTeam + 1) % teamNames.length;
+          } while (activeTeam === originalTeam && teamNames.length > 1);
+          playSfx("team");
+          renderGame();
+          broadcastGameState("team");
+        });
+      }
       $("statusTip").textContent = `${teamNames[activeTeam]} gets one guess to steal the ${pot}-point pot!`;
     } else {
       $("statusTip").textContent = "Round complete! Reveal any remaining answers or jump to the next question.";
@@ -1298,17 +1708,295 @@
   }
 
   function showGameOver() {
-    $("finalName1").textContent = teamNames[0];
-    $("finalName2").textContent = teamNames[1];
-    $("finalScore1").textContent = scores[0];
-    $("finalScore2").textContent = scores[1];
-    $("finalTeam1").classList.toggle("winner", scores[0] >= scores[1]);
-    $("finalTeam2").classList.toggle("winner", scores[1] >= scores[0]);
-    if (scores[0] > scores[1]) $("winnerTitle").textContent = `${teamNames[0]} Wins!`;
-    else if (scores[1] > scores[0]) $("winnerTitle").textContent = `${teamNames[1]} Wins!`;
+    const maxScore = Math.max(...scores);
+    const leaders = teamNames.filter((_, i) => scores[i] === maxScore);
+    if (leaders.length === 1) $("winnerTitle").textContent = `${leaders[0]} Wins!`;
+    else if (leaders.length === 2) $("winnerTitle").textContent = `Tie: ${leaders[0]} & ${leaders[1]}!`;
     else $("winnerTitle").textContent = "It's a Tie!";
+
+    const grid = $("finalScoresGrid");
+    grid.className = "final-scores" + (teamNames.length > 2 ? " multi" : "");
+    grid.innerHTML = "";
+    teamNames.forEach((name, idx) => {
+      const pill = document.createElement("div");
+      pill.className = "final-pill" + (scores[idx] === maxScore ? " winner" : "");
+      pill.innerHTML = `
+        <div class="name">${escapeHtml(name)}</div>
+        <div class="pts">${scores[idx] || 0}</div>`;
+      grid.appendChild(pill);
+    });
+
+    const isGuest = isOnlineGuest();
+    $("btnPlayAgain").classList.toggle("hidden", isGuest);
     playSfx("roundComplete");
     showView("viewGameOver");
+    broadcastGameState("roundComplete");
+  }
+
+  // ---- Online Room Logic (PeerJS, 2–4 players, shared devices on host & guests) ----
+  function genRoomCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "";
+    for (let i = 0; i < 5; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function getInviteUrl(code) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", code);
+      return url.toString();
+    } catch (_) {
+      return code;
+    }
+  }
+
+  function setLobbyError(msg) {
+    const el = $("lobbyError");
+    if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+    el.textContent = msg;
+    el.classList.remove("hidden");
+  }
+
+  function destroyPeer() {
+    try { if (hostConn) hostConn.close(); } catch (_) {}
+    hostConn = null;
+    guestConns.forEach(c => { try { c.close(); } catch (_) {} });
+    guestConns.clear();
+    try { if (peer) peer.destroy(); } catch (_) {}
+    peer = null;
+    roomCode = "";
+    netRole = null;
+    myOwnerId = "host";
+    lobbyPlayers = [];
+  }
+
+  function applyLobbyOwnerNames(ownerId, rawNames) {
+    const cleanList = rawNames.length ? rawNames : [""];
+    const others = lobbyPlayers.filter(p => p.ownerId !== ownerId);
+    const available = Math.max(0, MAX_PLAYERS - others.length);
+    const allowed = Math.min(cleanList.length, available);
+    const added = Array.from({ length: allowed }, (_, i) => ({
+      id: `${ownerId}:${i}`,
+      name: (cleanList[i] || "").trim() || `Player ${others.length + i + 1}`,
+      ownerId
+    }));
+    lobbyPlayers = (ownerId === "host" ? [...added, ...others] : [...others, ...added]).slice(0, MAX_PLAYERS);
+    broadcastToGuests({ type: "LOBBY_SYNC", players: lobbyPlayers });
+    renderLobby();
+  }
+
+  function syncDeviceNamesToLobby() {
+    if (netRole === "host" && roomCode) {
+      applyLobbyOwnerNames("host", deviceNames);
+    } else if (netRole === "guest" && hostConn && hostConn.open) {
+      hostConn.send({ type: "UPDATE_PLAYERS", names: deviceNames });
+    }
+  }
+
+  function renderLobby() {
+    const list = $("devicePlayersList");
+    list.innerHTML = "";
+    const otherCount = lobbyPlayers.length ? lobbyPlayers.filter(p => p.ownerId !== myOwnerId).length : 0;
+    const maxForThisDevice = Math.max(1, MAX_PLAYERS - otherCount);
+    $("btnAddDevicePlayer").disabled = deviceNames.length >= maxForThisDevice;
+
+    deviceNames.forEach((name, idx) => {
+      const row = document.createElement("div");
+      row.className = "local-player-row";
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.maxLength = 24;
+      inp.value = name;
+      inp.placeholder = `Player ${idx + 1} name`;
+      inp.addEventListener("input", e => {
+        deviceNames[idx] = e.target.value;
+        syncDeviceNamesToLobby();
+      });
+      row.appendChild(inp);
+      if (deviceNames.length > 1) {
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "mini-remove";
+        rm.textContent = "×";
+        rm.title = "Remove player";
+        rm.addEventListener("click", () => {
+          deviceNames.splice(idx, 1);
+          syncDeviceNamesToLobby();
+          renderLobby();
+        });
+        row.appendChild(rm);
+      }
+      list.appendChild(row);
+    });
+
+    const inRoom = Boolean(roomCode);
+    $("lobbyChoiceRow").classList.toggle("hidden", inRoom);
+    $("lobbyActiveCard").classList.toggle("hidden", !inRoom);
+    if (!inRoom) return;
+
+    $("lobbyRoomCode").textContent = roomCode;
+    $("lobbyRoomCount").textContent = `${lobbyPlayers.length} / ${MAX_PLAYERS} Players`;
+    $("lobbyStatusLabel").textContent = netRole === "host"
+      ? (lobbyPlayers.length >= 2 ? "Ready to start!" : "Share the code — waiting for players...")
+      : "Connected to room!";
+
+    const roster = $("lobbyRoster");
+    roster.innerHTML = "";
+    lobbyPlayers.forEach((p, idx) => {
+      const item = document.createElement("div");
+      item.className = "roster-item";
+      const tag = p.ownerId === "host" ? "Host" : (p.ownerId === myOwnerId ? "You" : "Guest");
+      item.innerHTML = `<span>${idx + 1}. ${escapeHtml(p.name)}</span><span class="roster-tag">${tag}</span>`;
+      roster.appendChild(item);
+    });
+
+    const startBtn = $("btnHostStartOnline");
+    const waitNote = $("guestWaitingNote");
+    if (netRole === "host") {
+      startBtn.classList.remove("hidden");
+      waitNote.classList.add("hidden");
+      startBtn.disabled = lobbyPlayers.length < 2;
+      startBtn.textContent = lobbyPlayers.length < 2 ? "Start Game (Need 2+ Players)" : `Start Game (${lobbyPlayers.length} Players)`;
+    } else {
+      startBtn.classList.add("hidden");
+      waitNote.classList.remove("hidden");
+    }
+  }
+
+  function hostOnlineRoom() {
+    setLobbyError("");
+    if (typeof Peer === "undefined") {
+      setLobbyError("Online play needs an internet connection to load PeerJS.");
+      return;
+    }
+    destroyPeer();
+    const code = genRoomCode();
+    roomCode = code;
+    netRole = "host";
+    myOwnerId = "host";
+    lobbyPlayers = deviceNames.slice(0, MAX_PLAYERS).map((n, i) => ({
+      id: `host:${i}`,
+      name: (n || "").trim() || `Player ${i + 1}`,
+      ownerId: "host"
+    }));
+    renderLobby();
+
+    peer = new Peer(ROOM_PREFIX + code);
+    peer.on("error", err => {
+      setLobbyError(err && err.message ? err.message : "Could not host room.");
+    });
+    peer.on("connection", conn => {
+      if (guestConns.size >= MAX_PLAYERS - 1) {
+        conn.on("open", () => { conn.send({ type: "ROOM_FULL" }); setTimeout(() => conn.close(), 300); });
+        return;
+      }
+      const gId = conn.peer;
+      guestConns.set(gId, conn);
+      conn.on("data", msg => {
+        if (!msg || typeof msg !== "object") return;
+        if (msg.type === "HELLO") {
+          const names = Array.isArray(msg.names) && msg.names.length ? msg.names : [""];
+          applyLobbyOwnerNames(gId, names);
+          conn.send({ type: "WELCOME", ownerId: gId, players: lobbyPlayers });
+        } else if (msg.type === "UPDATE_PLAYERS" && Array.isArray(msg.names)) {
+          applyLobbyOwnerNames(gId, msg.names);
+        }
+      });
+      conn.on("close", () => {
+        guestConns.delete(gId);
+        lobbyPlayers = lobbyPlayers.filter(p => p.ownerId !== gId);
+        broadcastToGuests({ type: "LOBBY_SYNC", players: lobbyPlayers });
+        if (currentView === "viewLobby") renderLobby();
+        else if (appMode === "online") showToast("A guest disconnected.");
+      });
+    });
+  }
+
+  function joinOnlineRoom() {
+    setLobbyError("");
+    const code = ($("inputJoinCode").value || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!code) { setLobbyError("Enter a room code first."); return; }
+    if (typeof Peer === "undefined") {
+      setLobbyError("Online play needs an internet connection to load PeerJS.");
+      return;
+    }
+    destroyPeer();
+    roomCode = code;
+    netRole = "guest";
+    peer = new Peer();
+    peer.on("error", err => {
+      setLobbyError(err && err.message ? err.message : "Could not connect to that room code.");
+      roomCode = "";
+      renderLobby();
+    });
+    peer.on("open", () => {
+      const conn = peer.connect(ROOM_PREFIX + code, { reliable: true });
+      hostConn = conn;
+      conn.on("open", () => {
+        conn.send({ type: "HELLO", names: deviceNames });
+      });
+      conn.on("data", msg => {
+        if (!msg || typeof msg !== "object") return;
+        if (msg.type === "ROOM_FULL") {
+          setLobbyError("That room is full.");
+          leaveOnlineToHome();
+        } else if (msg.type === "WELCOME") {
+          myOwnerId = msg.ownerId;
+          lobbyPlayers = msg.players || [];
+          renderLobby();
+        } else if (msg.type === "LOBBY_SYNC") {
+          lobbyPlayers = msg.players || [];
+          renderLobby();
+        } else if (msg.type === "HOST_LEFT") {
+          showToast("Host closed the room.");
+          leaveOnlineToHome();
+        } else if (msg.type === "STATE_SYNC" && msg.state) {
+          appMode = "online";
+          const st = msg.state;
+          teamNames = st.teamNames || teamNames;
+          scores = st.scores || scores;
+          pot = st.pot || 0;
+          activeTeam = st.activeTeam || 0;
+          originalTeam = st.originalTeam || 0;
+          phase = st.phase || "faceoff";
+          strikes = st.strikes || 0;
+          revealed = st.revealed || [];
+          roundIdx = st.roundIdx || 0;
+          guestDeckLength = st.deckLength || 0;
+          guestSyncedQuestion = st.question || null;
+          if (msg.strikeAnim > 0) showStrikeOverlay(msg.strikeAnim);
+          if (msg.sfx) playSfx(msg.sfx);
+          if (msg.view === "viewGameOver") {
+            showGameOver();
+          } else {
+            showView("viewGame");
+            renderGame();
+          }
+        }
+      });
+      conn.on("close", () => {
+        if (appMode === "online") {
+          showToast("Disconnected from host.");
+          leaveOnlineToHome();
+        }
+      });
+    });
+  }
+
+  function leaveOnlineToHome() {
+    if (netRole === "host") broadcastToGuests({ type: "HOST_LEFT" });
+    destroyPeer();
+    appMode = "local";
+    guestSyncedQuestion = null;
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("room")) {
+        url.searchParams.delete("room");
+        window.history.replaceState({}, "", url.toString());
+      }
+    } catch (_) {}
+    showView("viewHome");
   }
 
   function escapeHtml(str) {
@@ -1498,7 +2186,14 @@
 
   // Event wiring
   $("btnStartGame").addEventListener("click", startNewGame);
-  $("btnNavHome").addEventListener("click", () => { playSfx("click"); showView("viewHome"); });
+  $("btnNavHome").addEventListener("click", () => {
+    playSfx("click");
+    if (appMode === "online") {
+      openConfirm("Leave Room?", "Leave the online game and return to the main menu?", leaveOnlineToHome);
+    } else {
+      showView("viewHome");
+    }
+  });
   $("btnNavEditor").addEventListener("click", () => { playSfx("click"); showView("viewEditor"); });
   $("btnMusic").addEventListener("click", () => {
     musicEnabled = !musicEnabled;
@@ -1516,30 +2211,67 @@
     }
   });
 
-  $("boxTeam1").addEventListener("click", () => {
-    if (phase === "done") return;
-    activeTeam = 0;
-    if (phase === "faceoff") phase = "play";
-    playSfx("team");
-    renderGame();
+  document.querySelectorAll(".count-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const count = Number(btn.dataset.count) || 2;
+      while (localNames.length < count) localNames.push(`Player ${localNames.length + 1}`);
+      if (localNames.length > count) localNames = localNames.slice(0, count);
+      renderHomeTeams();
+    });
   });
-  $("boxTeam2").addEventListener("click", () => {
-    if (phase === "done") return;
-    activeTeam = 1;
-    if (phase === "faceoff") phase = "play";
-    playSfx("team");
-    renderGame();
+
+  $("btnOpenOnline").addEventListener("click", () => {
+    playSfx("click");
+    appMode = "lobby";
+    setLobbyError("");
+    showView("viewLobby");
   });
+  $("btnAddDevicePlayer").addEventListener("click", () => {
+    const otherCount = lobbyPlayers.length ? lobbyPlayers.filter(p => p.ownerId !== myOwnerId).length : 0;
+    if (deviceNames.length + otherCount >= MAX_PLAYERS) return;
+    deviceNames.push("");
+    syncDeviceNamesToLobby();
+    renderLobby();
+  });
+  $("btnHostRoom").addEventListener("click", hostOnlineRoom);
+  $("btnJoinRoom").addEventListener("click", joinOnlineRoom);
+  $("btnCopyCode").addEventListener("click", () => {
+    if (navigator.clipboard && roomCode) navigator.clipboard.writeText(roomCode).catch(() => {});
+    showToast("Room code copied!");
+  });
+  $("btnCopyLink").addEventListener("click", () => {
+    if (navigator.clipboard && roomCode) navigator.clipboard.writeText(getInviteUrl(roomCode)).catch(() => {});
+    showToast("Invite link copied!");
+  });
+  $("btnHostStartOnline").addEventListener("click", () => {
+    if (netRole !== "host" || lobbyPlayers.length < 2) return;
+    appMode = "online";
+    startNewGame();
+  });
+  $("btnCancelLobby").addEventListener("click", () => {
+    openConfirm("Leave Room?", "Are you sure you want to leave this online room?", leaveOnlineToHome);
+  });
+  $("btnLeaveRoom").addEventListener("click", () => {
+    openConfirm("Leave Room?", "Leave the online game and return to the main menu?", leaveOnlineToHome);
+  });
+  $("btnLobbyBack").addEventListener("click", leaveOnlineToHome);
 
   $("btnRevealAll").addEventListener("click", revealAll);
   $("btnNextQuestion").addEventListener("click", () => {
+    if (isOnlineGuest()) return;
     playSfx("question");
     roundIdx += 1;
     loadRound();
   });
 
   $("btnPlayAgain").addEventListener("click", startNewGame);
-  $("btnBackMenu").addEventListener("click", () => showView("viewHome"));
+  $("btnBackMenu").addEventListener("click", () => {
+    if (appMode === "online") {
+      openConfirm("Leave Room?", "Leave the online game and return to the main menu?", leaveOnlineToHome);
+    } else {
+      showView("viewHome");
+    }
+  });
 
   $("btnAddQuestion").addEventListener("click", () => openQuestionModal(null));
   $("editorSearch").addEventListener("input", renderEditor);
@@ -1588,8 +2320,17 @@
     }
   });
 
-  // Initial load
+  // Initial load + ?room= invite link support
   updateHomeCount();
+  renderHomeTeams();
+  try {
+    const urlRoom = new URLSearchParams(window.location.search).get("room");
+    if (urlRoom) {
+      $("inputJoinCode").value = urlRoom.toUpperCase();
+      appMode = "lobby";
+      showView("viewLobby");
+    }
+  } catch (_) {}
   startBgMusic();
 })();
 </script>
