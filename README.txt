@@ -1,6 +1,8 @@
 TOP FIVE - Ready-to-Upload Web Game
 ==================================
 
+How to play page.
+
 Game: https://eliascarrazco.github.io/top-five/
 
 How to put this on your website (Hostinger / GitHub Pages):
