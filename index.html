@@ -977,6 +977,224 @@
       order: -1;
     }
   }
+
+  /* How to Play / Rules View */
+  .rules-wrap {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+  }
+  .rules-hero {
+    text-align: center;
+    padding: 0.35rem 0 0.15rem;
+  }
+  .rules-hero h2 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 0 0 22px var(--gold-glow), 0 4px 12px rgba(0, 0, 0, 0.7);
+  }
+  .rules-hero p {
+    margin: 0.35rem 0 0;
+    color: #cbd5e1;
+    font-size: 0.98rem;
+  }
+  .rules-top-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .rules-card {
+    background: var(--panel);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 1rem;
+    padding: 1.1rem 1.2rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .rules-card.full {
+    grid-column: 1 / -1;
+  }
+  .rules-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .rules-card p,
+  .rules-card li {
+    margin: 0;
+    color: #e2e8f0;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .rules-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .rules-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .rules-step {
+    background: rgba(5, 11, 31, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 0.8rem;
+    padding: 0.8rem 0.9rem;
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+    color: #111827;
+    font-weight: 900;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px var(--gold-glow);
+  }
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .step-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .phase-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+  }
+  .phase-tag.faceoff {
+    background: rgba(251, 191, 36, 0.18);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+  }
+  .phase-tag.play {
+    background: rgba(56, 189, 248, 0.18);
+    color: #bae6fd;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+  }
+  .phase-tag.steal {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fecaca;
+    border: 1px solid rgba(239, 68, 68, 0.5);
+  }
+  .phase-tag.done {
+    background: rgba(34, 197, 94, 0.2);
+    color: #bbf7d0;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+  }
+  .shortcut-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .shortcut-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.65rem;
+    background: rgba(5, 11, 31, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+  }
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    padding: 0.16rem 0.45rem;
+    border-radius: 0.4rem;
+    background: rgba(15, 28, 66, 0.95);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  }
+  .rules-tip {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 0.7rem;
+    padding: 0.65rem 0.85rem;
+    color: #e0f2fe;
+    font-size: 0.9rem;
+  }
+  .rules-code-sample {
+    background: rgba(5, 11, 31, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 0.65rem;
+    padding: 0.6rem 0.8rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    color: #fde68a;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+  .btn.is-active {
+    border-color: rgba(251, 191, 36, 0.75);
+    background: rgba(251, 191, 36, 0.16);
+    color: var(--gold);
+  }
+  @media (max-width: 720px) {
+    .rules-grid,
+    .rules-steps {
+      grid-template-columns: 1fr;
+    }
+    .topbar {
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .top-actions {
+      flex-wrap: wrap;
+    }
+  }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
@@ -984,6 +1202,7 @@
   <header class="topbar">
     <div class="brand">TOP FIVE</div>
     <div class="top-actions">
+      <button type="button" class="btn" id="btnNavRules">How to Play</button>
       <button type="button" class="btn" id="btnNavEditor">Edit Questions</button>
       <button type="button" class="btn" id="btnNavHome">Menu</button>
       <span class="room-badge hidden" id="roomBadge">ROOM -----</span>
@@ -1018,6 +1237,100 @@
       <div class="control-group" style="justify-content:center;">
         <button type="button" class="btn btn-gold btn-lg" id="btnStartGame">Start Local Game</button>
         <button type="button" class="btn btn-cyan btn-lg" id="btnOpenOnline">Play Online</button>
+      </div>
+    </section>
+
+
+    <!-- HOW TO PLAY -->
+    <section id="viewRules" class="rules-wrap hidden" aria-label="How to Play Top Five">
+      <div class="rules-top-actions">
+        <button type="button" class="btn btn-gold" id="btnRulesBack">← Back</button>
+        <button type="button" class="btn" id="btnRulesHome">Main Menu</button>
+      </div>
+
+      <div class="rules-hero">
+        <h2>How to Play</h2>
+        <p>Guess the top 5 answers, build the pot, and watch out for three strikes.</p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rules-card">
+          <h3>Goal of the Game</h3>
+          <p>Players or teams compete to uncover the top 5 answers to each survey question. Every flipped answer adds its points (usually <strong>5 down to 1</strong>) to the round pot.</p>
+          <p>When all rounds finish, the player or team with the highest score wins. Equal high scores share the tie.</p>
+        </div>
+
+        <div class="rules-card">
+          <h3>Local &amp; Online Setup</h3>
+          <ul class="rules-list">
+            <li><strong>Local Play:</strong> Pick 2, 3, or 4 players/teams on the title screen, edit names, toggle <em>Shuffle questions</em>, and click <strong>Start Local Game</strong>.</li>
+            <li><strong>Online Room:</strong> Click <strong>Play Online</strong> to create a 5-letter room code or join with a code / <code>?room=CODE</code> link.</li>
+            <li><strong>Shared Devices:</strong> Both the host and guests can click <strong>+ Add Player</strong> to add players on their own device (up to 4 total).</li>
+          </ul>
+        </div>
+
+        <div class="rules-card full">
+          <h3>How Each Round Plays</h3>
+          <div class="rules-steps">
+            <div class="rules-step">
+              <span class="step-num">1</span>
+              <div class="step-body">
+                <div class="step-title">Start with the Face-Off <span class="phase-tag faceoff">Face-Off</span></div>
+                <p>The host reads the question and players guess. Flip any matching card, then click <strong>[Name] Plays</strong> to give that player or team control. A wrong guess in the Face-Off shows a strike overlay without counting toward the 3-strike limit.</p>
+              </div>
+            </div>
+            <div class="rules-step">
+              <span class="step-num">2</span>
+              <div class="step-body">
+                <div class="step-title">Build the Pot <span class="phase-tag play">Play</span></div>
+                <p>The controlling player or team keeps guessing answers. Each flipped card adds points to the pot. Every wrong guess adds a strike (<strong>X</strong>, <strong>XX</strong>, <strong>XXX</strong>). The host can also click <strong>Award [Name]</strong> at any time.</p>
+              </div>
+            </div>
+            <div class="rules-step">
+              <span class="step-num">3</span>
+              <div class="step-body">
+                <div class="step-title">Three Strikes = Steal! <span class="phase-tag steal">Steal</span></div>
+                <p>On strike 3, the next player or team gets one guess to steal the entire pot. In 3–4 player games, the host can click <strong>Next Stealer</strong> to rotate who attempts the steal.</p>
+              </div>
+            </div>
+            <div class="rules-step">
+              <span class="step-num">4</span>
+              <div class="step-body">
+                <div class="step-title">Score &amp; Next Question <span class="phase-tag done">Done</span></div>
+                <p>Click <strong>Steal Success!</strong> to award the pot to the stealer, or <strong>Steal Failed (X)</strong> to return it to the original team. Use <strong>Reveal All</strong> to show leftover answers, then click <strong>Next Question →</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="rules-tip">
+            <strong>Online Role Tip:</strong> Only the host flips cards, marks strikes, and awards points. Guest devices update live so everyone can watch the board together.
+          </div>
+        </div>
+
+        <div class="rules-card">
+          <h3>Keyboard Shortcuts</h3>
+          <div class="shortcut-list">
+            <div class="shortcut-row"><span>Reveal answer tiles 1–5</span><span><span class="kbd">1</span> – <span class="kbd">5</span></span></div>
+            <div class="shortcut-row"><span>Mark a strike or Face-Off miss</span><span><span class="kbd">X</span></span></div>
+            <div class="shortcut-row"><span>Close this rules page</span><span><span class="kbd">Esc</span></span></div>
+          </div>
+          <p style="color:#94a3b8;font-size:0.86rem;">Shortcuts work during gameplay for the local/host player whenever no pop-up or text box is open.</p>
+        </div>
+
+        <div class="rules-card">
+          <h3>Custom Questions (.txt)</h3>
+          <p>Click <strong>Edit Questions</strong> to add, edit, search, delete, or reset questions, or upload/download a <code>.txt</code> pack. Separate each block with a blank line:</p>
+          <div class="rules-code-sample">Villains of the Old Testament
+Pharaoh | 5
+Jezebel | 4
+Haman | 3
+Cain | 2
+Goliath | 1</div>
+          <p style="color:#94a3b8;font-size:0.86rem;">Leave off <code>| points</code> and the game assigns 5, 4, 3, 2, 1 automatically.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:0.25rem;">
+        <button type="button" class="btn btn-gold btn-lg" id="btnRulesBackBottom">← Back</button>
       </div>
     </section>
 
@@ -1326,9 +1639,11 @@
     toastTimer = setTimeout(() => t.classList.add("hidden"), 2300);
   }
 
+  let previousView = "viewHome";
+
   function showView(viewId) {
     currentView = viewId;
-    ["viewHome", "viewLobby", "viewGame", "viewEditor", "viewGameOver"].forEach(id => {
+    ["viewHome", "viewRules", "viewLobby", "viewGame", "viewEditor", "viewGameOver"].forEach(id => {
       $(id).classList.toggle("hidden", id !== viewId);
     });
     document.body.classList.toggle("in-game", viewId === "viewGame");
@@ -1337,12 +1652,40 @@
     $("btnLeaveRoom").classList.toggle("hidden", !onlineActive);
     if (onlineActive) $("roomBadge").textContent = `ROOM ${roomCode}`;
     $("btnNavEditor").classList.toggle("hidden", onlineActive && netRole === "guest");
+    $("btnNavRules").classList.toggle("is-active", viewId === "viewRules");
     if (viewId === "viewHome") {
       updateHomeCount();
       renderHomeTeams();
     }
     if (viewId === "viewLobby") renderLobby();
     if (viewId === "viewEditor") renderEditor();
+    if (viewId === "viewRules") {
+      const label = previousView === "viewGame" ? "← Back to Game"
+        : previousView === "viewLobby" ? "← Back to Lobby"
+        : previousView === "viewEditor" ? "← Back to Editor"
+        : previousView === "viewGameOver" ? "← Back to Scores"
+        : "← Back to Menu";
+      $("btnRulesBack").textContent = label;
+      $("btnRulesBackBottom").textContent = label;
+      $("btnRulesHome").classList.toggle("hidden", previousView === "viewHome");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  function toggleRulesView() {
+    playSfx("click");
+    if (currentView === "viewRules") {
+      showView(previousView || "viewHome");
+    } else {
+      previousView = currentView || "viewHome";
+      showView("viewRules");
+    }
+  }
+
+  function closeRulesView() {
+    if (currentView !== "viewRules") return;
+    playSfx("click");
+    showView(previousView || "viewHome");
   }
 
   function renderHomeTeams() {
@@ -2194,6 +2537,17 @@
       showView("viewHome");
     }
   });
+  $("btnNavRules").addEventListener("click", toggleRulesView);
+  $("btnRulesBack").addEventListener("click", closeRulesView);
+  $("btnRulesBackBottom").addEventListener("click", closeRulesView);
+  $("btnRulesHome").addEventListener("click", () => {
+    playSfx("click");
+    if (appMode === "online") {
+      openConfirm("Leave Room?", "Leave the online game and return to the main menu?", leaveOnlineToHome);
+    } else {
+      showView("viewHome");
+    }
+  });
   $("btnNavEditor").addEventListener("click", () => { playSfx("click"); showView("viewEditor"); });
   $("btnMusic").addEventListener("click", () => {
     musicEnabled = !musicEnabled;
@@ -2309,6 +2663,10 @@
 
   // Keyboard shortcuts during gameplay (1-5 to flip tiles, X for strike)
   document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && currentView === "viewRules" && $("qModal").classList.contains("hidden") && $("confirmModal").classList.contains("hidden")) {
+      closeRulesView();
+      return;
+    }
     if ($("viewGame").classList.contains("hidden")) return;
     if (!$("qModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
