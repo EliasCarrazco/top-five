@@ -1334,6 +1334,22 @@
       grid-template-columns: 1fr;
     }
   }
+
+  .intro-team-card.is-leader {
+    border-color: var(--gold);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.32), 0 12px 30px rgba(0, 0, 0, 0.42);
+  }
+  .intro-leader-tag {
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #111827;
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.1rem;
+  }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
@@ -1529,8 +1545,8 @@ Goliath | 1</div>
     <!-- GAME INTRO (LOCAL) -->
     <section id="viewIntro" class="intro-wrap hidden" aria-label="Game Introduction">
       <div class="intro-eyebrow" id="introRoundBadge">Welcome to Top Five</div>
-      <h2 class="intro-title">Game Starts Now!</h2>
-      <p class="intro-subtitle">Here are tonight's contestants. Get ready — next up is the <strong>Face-Off</strong> phase!</p>
+      <h2 class="intro-title" id="introTitle">Game Starts Now!</h2>
+      <p class="intro-subtitle" id="introSubtitle">Here are tonight's contestants. Get ready — next up is the <strong>Face-Off</strong> phase!</p>
 
       <div class="intro-teams-grid" id="introTeamsGrid"></div>
 
@@ -1825,7 +1841,10 @@ Goliath | 1</div>
   function showView(viewId) {
     if (viewId === "viewGame") {
       inActiveGame = true;
-    } else if (viewId === "viewHome" || viewId === "viewLobby" || viewId === "viewIntro" || viewId === "viewGameOver" || viewId === "viewEditor") {
+    } else if (viewId === "viewIntro") {
+      inActiveGame = roundIdx > 0;
+      setGamePaused(false);
+    } else if (viewId === "viewHome" || viewId === "viewLobby" || viewId === "viewGameOver" || viewId === "viewEditor") {
       inActiveGame = false;
       setGamePaused(false);
     }
@@ -2062,17 +2081,37 @@ Goliath | 1</div>
 
   function renderIntroScreen() {
     const qCount = deck.length;
-    $("introRoundBadge").textContent = `Welcome to Top Five · ${qCount} Question${qCount === 1 ? "" : "s"}`;
+    const roundNum = roundIdx + 1;
+    const isFirstRound = roundIdx === 0;
+    const maxScore = scores.length ? Math.max(...scores) : 0;
+
+    if (isFirstRound) {
+      $("introRoundBadge").textContent = `Welcome to Top Five · Round 1 of ${qCount}`;
+      $("introTitle").textContent = "Game Starts Now!";
+      $("introSubtitle").innerHTML = "Here are tonight's contestants. Get ready — next up is the <strong>Face-Off</strong> phase!";
+      $("btnIntroStart").textContent = "Start Face-Off →";
+      $("btnIntroBack").classList.remove("hidden");
+    } else {
+      $("introRoundBadge").textContent = `Top Five · Round ${roundNum} of ${qCount}`;
+      $("introTitle").textContent = `Round ${roundNum}: Face-Off!`;
+      $("introSubtitle").innerHTML = "Current standings — get ready for the next <strong>Face-Off</strong> question!";
+      $("btnIntroStart").textContent = `Start Round ${roundNum} →`;
+      $("btnIntroBack").classList.add("hidden");
+    }
+
     const grid = $("introTeamsGrid");
     grid.innerHTML = "";
     teamNames.forEach((name, idx) => {
+      const score = Number(scores[idx]) || 0;
+      const isLeader = !isFirstRound && maxScore > 0 && score === maxScore;
       const card = document.createElement("div");
-      card.className = `intro-team-card c${idx % 4}`;
-      card.style.animationDelay = `${idx * 0.09}s`;
+      card.className = `intro-team-card c${idx % 4}` + (isLeader ? " is-leader" : "");
+      card.style.animationDelay = `${idx * 0.08}s`;
       card.innerHTML =
+        (isLeader ? `<div class="intro-leader-tag">Leader</div>` : "") +
         `<div class="intro-team-slot">Player / Team ${idx + 1}</div>` +
         `<div class="intro-team-name">${escapeHtml(name)}</div>` +
-        `<div class="intro-team-score">0 PTS</div>`;
+        `<div class="intro-team-score">${score} PTS</div>`;
       grid.appendChild(card);
     });
   }
@@ -2889,9 +2928,19 @@ Goliath | 1</div>
   $("btnRevealAll").addEventListener("click", revealAll);
   $("btnNextQuestion").addEventListener("click", () => {
     if (isOnlineGuest()) return;
-    playSfx("question");
     roundIdx += 1;
-    loadRound();
+    if (roundIdx >= deck.length) {
+      showGameOver();
+      return;
+    }
+    if (isOnlineHost()) {
+      playSfx("question");
+      loadRound();
+    } else {
+      playSfx("roundComplete");
+      renderIntroScreen();
+      showView("viewIntro");
+    }
   });
 
   $("btnPlayAgain").addEventListener("click", startNewGame);
