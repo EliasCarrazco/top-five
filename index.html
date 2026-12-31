@@ -1195,6 +1195,24 @@
       flex-wrap: wrap;
     }
   }
+
+  /* Pause state visual cue during active game */
+  #viewGame.is-paused {
+    filter: blur(5px) brightness(0.6);
+    pointer-events: none;
+    user-select: none;
+    transition: filter 0.18s ease;
+  }
+  .pause-modal-actions {
+    display: flex;
+    gap: 0.65rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0.6rem;
+  }
+  .pause-modal-actions .btn {
+    min-width: 140px;
+  }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
@@ -1465,6 +1483,18 @@ Goliath | 1</div>
     </div>
   </div>
 
+  <!-- Menu / Pause Modal during active game -->
+  <div id="menuPauseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+    <div class="modal" style="max-width:420px;text-align:center;">
+      <h3 style="margin:0;color:var(--gold);font-size:1.45rem;letter-spacing:0.04em;text-transform:uppercase;">Game Paused</h3>
+      <p style="margin:0;color:#cbd5e1;font-size:0.95rem;line-height:1.45;">Your current game is paused. Would you like to continue playing or quit to the main menu?</p>
+      <div class="pause-modal-actions">
+        <button type="button" class="btn btn-gold btn-lg" id="btnPauseContinue" style="font-size:0.95rem;padding:0.7rem 1.35rem;">Continue</button>
+        <button type="button" class="btn btn-red btn-lg" id="btnPauseQuit" style="font-size:0.95rem;padding:0.7rem 1.35rem;">Quit</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Confirm Modal (No browser confirm()) -->
   <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Confirm">
     <div class="modal" style="max-width:400px;">
@@ -1640,8 +1670,22 @@ Goliath | 1</div>
   }
 
   let previousView = "viewHome";
+  let inActiveGame = false;
+  let gamePaused = false;
+  let confirmCancelCallback = null;
+
+  function setGamePaused(paused) {
+    gamePaused = Boolean(paused);
+    $("viewGame").classList.toggle("is-paused", gamePaused && inActiveGame);
+  }
 
   function showView(viewId) {
+    if (viewId === "viewGame") {
+      inActiveGame = true;
+    } else if (viewId === "viewHome" || viewId === "viewLobby" || viewId === "viewGameOver" || viewId === "viewEditor") {
+      inActiveGame = false;
+      setGamePaused(false);
+    }
     currentView = viewId;
     ["viewHome", "viewRules", "viewLobby", "viewGame", "viewEditor", "viewGameOver"].forEach(id => {
       $(id).classList.toggle("hidden", id !== viewId);
@@ -1651,7 +1695,7 @@ Goliath | 1</div>
     $("roomBadge").classList.toggle("hidden", !onlineActive);
     $("btnLeaveRoom").classList.toggle("hidden", !onlineActive);
     if (onlineActive) $("roomBadge").textContent = `ROOM ${roomCode}`;
-    $("btnNavEditor").classList.toggle("hidden", onlineActive && netRole === "guest");
+    $("btnNavEditor").classList.toggle("hidden", inActiveGame || (onlineActive && netRole === "guest"));
     $("btnNavRules").classList.toggle("is-active", viewId === "viewRules");
     if (viewId === "viewHome") {
       updateHomeCount();
@@ -1660,24 +1704,28 @@ Goliath | 1</div>
     if (viewId === "viewLobby") renderLobby();
     if (viewId === "viewEditor") renderEditor();
     if (viewId === "viewRules") {
-      const label = previousView === "viewGame" ? "← Back to Game"
+      const label = inActiveGame ? "← Back to Game"
         : previousView === "viewLobby" ? "← Back to Lobby"
         : previousView === "viewEditor" ? "← Back to Editor"
         : previousView === "viewGameOver" ? "← Back to Scores"
         : "← Back to Menu";
       $("btnRulesBack").textContent = label;
       $("btnRulesBackBottom").textContent = label;
-      $("btnRulesHome").classList.toggle("hidden", previousView === "viewHome");
+      $("btnRulesHome").classList.toggle("hidden", previousView === "viewHome" && !inActiveGame);
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
 
   function toggleRulesView() {
     playSfx("click");
+    if (!$("menuPauseModal").classList.contains("hidden")) {
+      $("menuPauseModal").classList.add("hidden");
+    }
     if (currentView === "viewRules") {
-      showView(previousView || "viewHome");
+      closeRulesView();
     } else {
       previousView = currentView || "viewHome";
+      if (inActiveGame) setGamePaused(true);
       showView("viewRules");
     }
   }
@@ -1685,7 +1733,62 @@ Goliath | 1</div>
   function closeRulesView() {
     if (currentView !== "viewRules") return;
     playSfx("click");
-    showView(previousView || "viewHome");
+    if (inActiveGame) {
+      setGamePaused(false);
+      showView("viewGame");
+    } else {
+      showView(previousView || "viewHome");
+    }
+  }
+
+  function openMenuPauseModal() {
+    if (inActiveGame) setGamePaused(true);
+    $("menuPauseModal").classList.remove("hidden");
+  }
+
+  function closeMenuPauseModal(resumeGame = true) {
+    $("menuPauseModal").classList.add("hidden");
+    if (resumeGame && inActiveGame) {
+      setGamePaused(false);
+      if (currentView !== "viewGame") showView("viewGame");
+    }
+  }
+
+  function handleMenuButton() {
+    playSfx("click");
+    if (inActiveGame) {
+      openMenuPauseModal();
+      return;
+    }
+    if (appMode === "online") {
+      openConfirm("Leave Room?", "Leave the online room and return to the main menu?", leaveOnlineToHome, "Leave Room");
+    } else {
+      showView("viewHome");
+    }
+  }
+
+  function requestQuitCurrentGame() {
+    playSfx("click");
+    $("menuPauseModal").classList.add("hidden");
+    const isOnline = appMode === "online";
+    const title = isOnline ? "Leave Room & Quit?" : "Quit Game?";
+    const body = isOnline
+      ? "Warning: Leaving the room will quit the current online game and return to the main menu. Are you sure you want to quit?"
+      : "Warning: Going to the main menu will end the current game and lose all progress. Are you sure you want to quit?";
+    openConfirm(
+      title,
+      body,
+      () => {
+        inActiveGame = false;
+        setGamePaused(false);
+        if (isOnline) leaveOnlineToHome();
+        else showView("viewHome");
+      },
+      "Yes, Quit",
+      () => {
+        if (inActiveGame) openMenuPauseModal();
+      }
+    );
   }
 
   function renderHomeTeams() {
@@ -2445,10 +2548,12 @@ Goliath | 1</div>
     showToast(editingIndex !== null ? "Question updated!" : "Question added!");
   }
 
-  function openConfirm(title, body, onOk) {
+  function openConfirm(title, body, onOk, okLabel = "Confirm", onCancel = null) {
     $("confirmTitle").textContent = title;
     $("confirmBody").textContent = body;
+    $("btnConfirmOk").textContent = okLabel || "Confirm";
     confirmCallback = onOk;
+    confirmCancelCallback = onCancel;
     $("confirmModal").classList.remove("hidden");
   }
 
@@ -2529,26 +2634,18 @@ Goliath | 1</div>
 
   // Event wiring
   $("btnStartGame").addEventListener("click", startNewGame);
-  $("btnNavHome").addEventListener("click", () => {
-    playSfx("click");
-    if (appMode === "online") {
-      openConfirm("Leave Room?", "Leave the online game and return to the main menu?", leaveOnlineToHome);
-    } else {
-      showView("viewHome");
-    }
-  });
+  $("btnNavHome").addEventListener("click", handleMenuButton);
   $("btnNavRules").addEventListener("click", toggleRulesView);
   $("btnRulesBack").addEventListener("click", closeRulesView);
   $("btnRulesBackBottom").addEventListener("click", closeRulesView);
-  $("btnRulesHome").addEventListener("click", () => {
+  $("btnRulesHome").addEventListener("click", handleMenuButton);
+  $("btnPauseContinue").addEventListener("click", () => { playSfx("click"); closeMenuPauseModal(true); });
+  $("btnPauseQuit").addEventListener("click", requestQuitCurrentGame);
+  $("btnNavEditor").addEventListener("click", () => {
+    if (inActiveGame) return;
     playSfx("click");
-    if (appMode === "online") {
-      openConfirm("Leave Room?", "Leave the online game and return to the main menu?", leaveOnlineToHome);
-    } else {
-      showView("viewHome");
-    }
+    showView("viewEditor");
   });
-  $("btnNavEditor").addEventListener("click", () => { playSfx("click"); showView("viewEditor"); });
   $("btnMusic").addEventListener("click", () => {
     musicEnabled = !musicEnabled;
     $("btnMusic").textContent = musicEnabled ? "Music: ON" : "Music: OFF";
@@ -2606,7 +2703,11 @@ Goliath | 1</div>
     openConfirm("Leave Room?", "Are you sure you want to leave this online room?", leaveOnlineToHome);
   });
   $("btnLeaveRoom").addEventListener("click", () => {
-    openConfirm("Leave Room?", "Leave the online game and return to the main menu?", leaveOnlineToHome);
+    if (inActiveGame) {
+      requestQuitCurrentGame();
+    } else {
+      openConfirm("Leave Room?", "Leave the online room and return to the main menu?", leaveOnlineToHome, "Leave Room");
+    }
   });
   $("btnLobbyBack").addEventListener("click", leaveOnlineToHome);
 
@@ -2651,24 +2752,39 @@ Goliath | 1</div>
   $("btnModalCancel").addEventListener("click", () => $("qModal").classList.add("hidden"));
   $("btnModalSave").addEventListener("click", saveQuestionModal);
   $("btnConfirmCancel").addEventListener("click", () => {
-    $("confirmModal").classList.add("hidden");
+    const cancelCb = confirmCancelCallback;
     confirmCallback = null;
+    confirmCancelCallback = null;
+    $("confirmModal").classList.add("hidden");
+    if (cancelCb) cancelCb();
   });
   $("btnConfirmOk").addEventListener("click", () => {
     const cb = confirmCallback;
     confirmCallback = null;
+    confirmCancelCallback = null;
     $("confirmModal").classList.add("hidden");
     if (cb) cb();
   });
 
   // Keyboard shortcuts during gameplay (1-5 to flip tiles, X for strike)
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && currentView === "viewRules" && $("qModal").classList.contains("hidden") && $("confirmModal").classList.contains("hidden")) {
-      closeRulesView();
-      return;
+    if (e.key === "Escape") {
+      if (!$("confirmModal").classList.contains("hidden")) {
+        $("btnConfirmCancel").click();
+        return;
+      }
+      if (!$("menuPauseModal").classList.contains("hidden")) {
+        playSfx("click");
+        closeMenuPauseModal(true);
+        return;
+      }
+      if (currentView === "viewRules" && $("qModal").classList.contains("hidden")) {
+        closeRulesView();
+        return;
+      }
     }
-    if ($("viewGame").classList.contains("hidden")) return;
-    if (!$("qModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+    if ($("viewGame").classList.contains("hidden") || gamePaused) return;
+    if (!$("qModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden") || !$("menuPauseModal").classList.contains("hidden")) return;
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (["1", "2", "3", "4", "5"].includes(e.key)) {
       const idx = parseInt(e.key, 10) - 1;
