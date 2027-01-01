@@ -1,7 +1,7 @@
 TOP FIVE - Ready-to-Upload Web Game
 ==================================
 
-How to play page.
+How to play page. QR Code
 
 Game: https://eliascarrazco.github.io/top-five/
 
