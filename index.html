@@ -1350,8 +1350,44 @@
     border-radius: 999px;
     margin-bottom: 0.1rem;
   }
+
+  /* Online Room QR Code */
+  .lobby-qr-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.25rem auto 0.85rem;
+  }
+  .lobby-qr-frame {
+    background: #ffffff;
+    padding: 0.7rem;
+    border-radius: 0.9rem;
+    border: 2px solid rgba(251, 191, 36, 0.75);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(251, 191, 36, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 194px;
+    min-height: 194px;
+  }
+  .lobby-qr-frame img,
+  .lobby-qr-frame canvas {
+    display: block;
+    width: 170px !important;
+    height: 170px !important;
+    border-radius: 0.3rem;
+  }
+  .lobby-qr-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -1523,9 +1559,12 @@ Goliath | 1</div>
           <span class="room-badge" id="lobbyRoomCount">0 / 4 Players</span>
         </div>
         <div class="room-code-big" id="lobbyRoomCode">-----</div>
+        <div class="lobby-qr-wrap">
+          <div class="lobby-qr-frame" id="lobbyQrCode" aria-label="QR code to join room"></div>
+          <div class="lobby-qr-label">Scan to Join Room</div>
+        </div>
         <div class="control-group" style="justify-content:center;margin-bottom:0.75rem;">
           <button type="button" class="btn" id="btnCopyCode">Copy Code</button>
-          <button type="button" class="btn" id="btnCopyLink">Copy Invite Link</button>
         </div>
         <div class="roster-list" id="lobbyRoster"></div>
         <div class="control-group" style="justify-content:center;">
@@ -2427,6 +2466,7 @@ Goliath | 1</div>
     netRole = null;
     myOwnerId = "host";
     lobbyPlayers = [];
+    lastQrUrl = "";
   }
 
   function applyLobbyOwnerNames(ownerId, rawNames) {
@@ -2450,6 +2490,41 @@ Goliath | 1</div>
     } else if (netRole === "guest" && hostConn && hostConn.open) {
       hostConn.send({ type: "UPDATE_PLAYERS", names: deviceNames });
     }
+  }
+
+  let lastQrUrl = "";
+
+  function renderLobbyQr(code) {
+    const box = $("lobbyQrCode");
+    if (!box) return;
+    if (!code) {
+      box.innerHTML = "";
+      lastQrUrl = "";
+      return;
+    }
+    const url = getInviteUrl(code);
+    if (url === lastQrUrl && box.childNodes.length > 0) return;
+    lastQrUrl = url;
+    box.innerHTML = "";
+    try {
+      if (typeof window.QRCode === "function") {
+        new window.QRCode(box, {
+          text: url,
+          width: 170,
+          height: 170,
+          colorDark: "#050b1f",
+          colorLight: "#ffffff",
+          correctLevel: window.QRCode.CorrectLevel.M
+        });
+        return;
+      }
+    } catch (_) {}
+    const img = document.createElement("img");
+    img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=${encodeURIComponent(url)}`;
+    img.alt = `QR code for room ${code}`;
+    img.width = 170;
+    img.height = 170;
+    box.appendChild(img);
   }
 
   function renderLobby() {
@@ -2494,6 +2569,7 @@ Goliath | 1</div>
     if (!inRoom) return;
 
     $("lobbyRoomCode").textContent = roomCode;
+    renderLobbyQr(roomCode);
     $("lobbyRoomCount").textContent = `${lobbyPlayers.length} / ${MAX_PLAYERS} Players`;
     $("lobbyStatusLabel").textContent = netRole === "host"
       ? (lobbyPlayers.length >= 2 ? "Ready to start!" : "Share the code — waiting for players...")
@@ -2903,10 +2979,6 @@ Goliath | 1</div>
   $("btnCopyCode").addEventListener("click", () => {
     if (navigator.clipboard && roomCode) navigator.clipboard.writeText(roomCode).catch(() => {});
     showToast("Room code copied!");
-  });
-  $("btnCopyLink").addEventListener("click", () => {
-    if (navigator.clipboard && roomCode) navigator.clipboard.writeText(getInviteUrl(roomCode)).catch(() => {});
-    showToast("Invite link copied!");
   });
   $("btnHostStartOnline").addEventListener("click", () => {
     if (netRole !== "host" || lobbyPlayers.length < 2) return;
